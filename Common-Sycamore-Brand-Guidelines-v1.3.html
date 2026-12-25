@@ -492,6 +492,56 @@ footer .bottom{margin-top:64px;padding-top:24px;border-top:1px solid var(--n200)
 .ufield{display:grid;gap:8px;font:500 14px/20px var(--sans)}.ufield span.in{height:44px;border-bottom:1px solid var(--ink)}
 @media (max-width:860px){.hdemo .mn{display:none}}
 @media (max-width:640px){.webrow{grid-template-columns:1fr}.gcard{padding:20px}.gam{grid-template-columns:1fr 1fr}.g2 .gpad{padding:20px}}
+/* ---- components chapter ---- */
+.c-index{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 24px}
+.c-index li{border-top:1px solid var(--line)}.c-index a{display:flex;align-items:center;min-height:48px}
+.comp{scroll-margin-top:110px}.comp .c-name{margin:24px 0 4px}.comp .c-item{margin:0 0 16px}
+.cspec{margin-top:20px}.cspec p{color:var(--sub);font-size:15px;line-height:1.55;margin:4px 0 0}
+.c-lab{display:block;font-size:14px;line-height:20px;color:var(--muted);margin:20px 0 8px}
+.c-frame{border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;min-width:0}
+.c-frame img{display:block;width:100%;object-fit:cover;object-position:55% 25%}
+.c-two{display:grid;grid-template-columns:repeat(2,minmax(0,390px));gap:24px}
+.c-pad{padding:clamp(20px,4vw,64px);box-sizing:border-box}.g2>.c-frame>.c-pad{height:100%}
+.c-bar{background:var(--yellow);padding:10px 20px;display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:center;align-items:center;font-size:14px;line-height:20px}.c-bar a{padding:2px 0}
+.c-hd{min-height:68px;box-sizing:border-box;padding:0 24px;display:flex;align-items:center;justify-content:space-between;gap:20px;background:#fff}
+.c-logo{height:38px;width:auto;display:block}.c-hd .mn{display:flex;gap:28px}.c-hb{display:none}
+.c-ml{color:var(--ink);font-weight:500;font-size:16px;line-height:20px;display:inline-flex;align-items:center;min-height:44px;text-decoration:none}.c-ml:hover{color:var(--blue);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.c-burger{width:48px;height:48px;border-radius:50%;border:0;background:transparent;color:var(--blue);box-shadow:inset 0 0 0 1.5px var(--blue);display:grid;place-items:center;cursor:pointer}.c-burger:hover{background:var(--blue-100)}
+.c-mm{display:grid;padding:8px 24px 24px;border-top:1px solid var(--line)}.c-mm .c-ml{font-size:20px;line-height:28px;font-weight:400;min-height:52px}
+.c-disp,.c-title,.c-item,.c-name,.c-list,.c-mail{font-family:var(--serif);font-weight:400}
+.c-disp{font-size:clamp(36px,20px + 4.19vw,80px);line-height:1.05;letter-spacing:-.02em;margin:0}
+.c-title{font-size:clamp(32px,24px + 1.9vw,52px);line-height:1.15;letter-spacing:-.015em;text-wrap:balance;margin:0}
+.c-item{font-size:clamp(28px,22px + 1.14vw,40px);line-height:1.18;letter-spacing:-.01em;margin:0 0 16px}
+.c-name{font-size:clamp(20px,18.5px + .38vw,24px);line-height:1.33;margin:24px 0 4px}
+.c-role{font-size:16px;line-height:24px;color:var(--sub);margin:0}.c-cap{font-size:14px;line-height:20px;color:var(--sub);margin:0}
+.c-lead{font-size:clamp(20px,18.5px + .38vw,24px);line-height:1.5}.c-large{font-size:clamp(18px,17.2px + .19vw,20px);line-height:1.6}
+.comp .c-title + .c-lead,.comp .c-title + .c-large{margin:24px 0}
+.comp .c-large + .lnk{margin-top:0}
+.comp .c-eb{font-weight:600;font-size:11px;line-height:16px;letter-spacing:.1em;text-transform:uppercase;color:var(--sub);margin:0 0 16px}
+.c-hero,.c-band{position:relative;background:var(--ink);color:#fff;display:flex;align-items:flex-end}
+.c-hero{min-height:620px}.c-hero img,.c-band img{position:absolute;inset:0;height:100%}.c-hero img{left:auto;right:0;width:62%;object-position:50% 12%}
+.c-shade{position:absolute;inset:0;background:linear-gradient(90deg,var(--ink) 38%,rgba(28,25,23,.55) 58%,rgba(28,25,23,0) 78%)}
+.c-hin,.c-bin{position:relative;padding:clamp(20px,4vw,64px);box-sizing:border-box;width:100%}.c-row{display:flex;flex-wrap:wrap;align-items:center;gap:16px 32px;margin-top:40px}
+.lnk.leaf.on,.lnk.leaf.on:hover{color:#fff}.lnk.leaf.on i{background:#fff}.lnk.leaf.on i svg{color:var(--ink)}
+.c-qls{background:var(--ink);color:#fff;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;padding:24px}.c-ql{color:#fff;display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 0;font-weight:500;font-size:14px;line-height:20px;text-decoration:none}.c-ql:hover{text-decoration:underline;text-underline-offset:4px}
+.c-hero a,.c-qls a,.c-foot a,.c-hd[style] a{--focus-ring:#fff}
+.c-split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center}.c-split.in{gap:64px;padding:64px;box-sizing:border-box}
+.c-band{min-height:860px}.c-band img{height:80%;object-position:50% 9%}.c-shade.up{background:linear-gradient(0deg,var(--ink) 34%,rgba(28,25,23,.7) 46%,rgba(28,25,23,0) 66%)}
+.c-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 64px;border-top:1px solid rgba(255,255,255,.4);margin-top:32px;padding-top:32px;font-size:20px;line-height:32px}.c-cols p{margin:0}
+.c-list{list-style:none;margin:0;padding:0;font-size:clamp(24px,19.5px + 1.14vw,36px);line-height:1.22;letter-spacing:-.005em}.c-list li{border-top:1px solid var(--ink);padding:20px 0}
+.c-team{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 24px}.c-team img{aspect-ratio:4/5;border-radius:999px 999px 0 0}.c-team>div:nth-child(even){margin-top:64px}
+.c-prog{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:64px 24px}.c-prog img{height:400px;border-radius:24px;margin-bottom:32px}.c-prog .c-large{margin:0 0 24px}
+.gsw button{min-height:44px;border:0;border-radius:999px;background:transparent;font:500 16px/20px var(--sans);color:var(--sub);cursor:pointer}.gsw button[aria-pressed="true"]{background:var(--ink);color:#fff}.gsw button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.gam .btn[aria-pressed="true"]{background:var(--blue-100);box-shadow:inset 0 0 0 2px var(--blue)}
+.c-field{display:grid;gap:8px;align-content:start;font:500 14px/20px var(--sans);min-width:0}.c-field input{box-sizing:border-box;width:100%;height:44px;border:0;border-bottom:1px solid var(--ink);border-radius:0;padding:0;background:transparent;font:400 20px/28px var(--sans);color:var(--ink)}
+.c-field input:focus-visible,.c-field input.foc{outline:3px solid var(--blue);outline-offset:3px}.c-field input.err{border-bottom:2px solid #D92D20}.c-field span{font-weight:400;color:#8D1D15}
+.c-sign{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 64px}.c-mail{font-size:clamp(20px,5.6vw,40px);line-height:1.3;letter-spacing:-.01em}
+.c-foot{background:var(--ink);color:#fff;padding:64px clamp(20px,4vw,64px) 32px;display:grid;gap:48px;font-size:16px;line-height:24px}.c-ft{display:flex;flex-wrap:wrap;align-items:center;gap:20px 64px;border-bottom:1px solid rgba(255,255,255,.3);padding-bottom:32px}.c-ft p{margin:0}.c-ft .c-logo{height:44px}
+.c-fc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 48px}.c-fc>div{display:grid;gap:12px;justify-items:start;align-content:start}.comp .c-fc .c-eb{margin:0}.c-fl{color:#fff;text-decoration:none;overflow-wrap:anywhere}.c-fl:hover{text-decoration:underline;text-underline-offset:4px}
+@media (max-width:1080px){.c-hd .mn,.c-hg{display:none!important}.c-hb{display:block}}
+@media (max-width:900px){.c-index{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:767px){.c-two,.c-split,.c-split.in,.c-cols,.c-prog,.c-sign,.c-fc{grid-template-columns:minmax(0,1fr)}.c-split.in{padding:20px;gap:40px}.c-team{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 16px}.c-team>div:nth-child(even){margin-top:32px}.c-prog img{height:auto;aspect-ratio:3/2}.c-qls{grid-template-columns:repeat(3,minmax(0,1fr))}.c-split img{height:auto!important;aspect-ratio:1/1}.c-hero img{width:100%;height:400px}.c-hero{min-height:680px}.c-band{min-height:660px}.c-band img{height:56%}.c-shade{background:linear-gradient(180deg,rgba(28,25,23,0) 220px,var(--ink) 400px)}.c-shade.up{background:linear-gradient(0deg,var(--ink) 45%,rgba(28,25,23,.8) 56%,rgba(28,25,23,0) 78%)}}
+@media (max-width:520px){.c-index{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -532,6 +582,7 @@ footer .bottom{margin-top:64px;padding-top:24px;border-top:1px solid var(--n200)
       <li><a class="link" href="#layout">Layout</a></li>
       <li><a class="link" href="#buttons">Buttons</a></li>
       <li><a class="link" href="#website">Website</a></li>
+      <li><a class="link" href="#components">Components</a></li>
     </ul>
   </div>
 </header>
@@ -1022,7 +1073,7 @@ footer .bottom{margin-top:64px;padding-top:24px;border-top:1px solid var(--n200)
 <section class="chapter stone" id="website" aria-labelledby="w-title">
   <div class="wrap">
     <div class="chead"><div><div class="num">08</div><h2 id="w-title">Website</h2></div>
-      <p class="lead">How the parts of this guide come together on commonsycamore.org. The page stays serious and quiet: people first, one idea per section, and very little decoration.<span class="badge new">New in 1.3</span></p></div>
+      <p class="lead">The rules behind commonsycamore.org. The parts themselves are in <a href="#components">Components</a>. The page stays serious and quiet: people first, one idea per section, and very little decoration.<span class="badge new">New in 1.3</span></p></div>
 
     <div class="block" style="margin-top:0">
       <h3>Color jobs</h3>
@@ -1057,17 +1108,87 @@ footer .bottom{margin-top:64px;padding-top:24px;border-top:1px solid var(--n200)
       </div>
     </div>
 
-    <div class="block">
-      <h3>Header</h3>
-      <p class="sub">68px high, with the logo at 38px. At the top of the page only the logo and Give Today sit on the photo. Past the hero, the menu bar slides in: White at 76% with a 24px blur, no line below it. Under 1080px the menu folds into one button.</p>
-      <div class="hdemo"><div style="background:var(--ink)"><svg viewBox="0 0 875 203" style="--cw:#FFFFFF" role="img" aria-label="Common Sycamore"><use href="#cs-mark"/><use href="#cs-word1"/><use href="#cs-word2"/></svg><span class="btn secondary inv m spec-el" aria-hidden="true">Give Today</span></div><div style="background:var(--white)"><svg viewBox="0 0 875 203" style="" role="img" aria-label="Common Sycamore"><use href="#cs-mark"/><use href="#cs-word1"/><use href="#cs-word2"/></svg><span class="mn" aria-hidden="true"><span>Vision</span><span>Mission</span><span>Our Story</span><span>Team</span><span>Our Work</span><span>Connect</span></span><span class="btn primary m spec-el" aria-hidden="true">Give Today</span></div></div>
-    </div>
+  </div>
+</section>
 
-    <div class="block">
+<!-- 09 COMPONENTS -->
+<section class="chapter" id="components" aria-labelledby="co-title">
+  <div class="wrap">
+    <div class="chead"><div><div class="num">09</div><h2 id="co-title">Components</h2></div>
+      <p class="lead">The building blocks of the website, live and in every variant. Use the same names and variants in Framer and in Figma, so everyone means the same thing.<span class="badge new">New in 1.3</span></p></div>
+    <ul class="c-index"><li><a href="#c-bar">Announcement bar</a></li><li><a href="#c-header">Header</a></li><li><a href="#c-hero">Hero</a></li><li><a href="#c-quick">Quick links</a></li><li><a href="#c-heading">Section heading</a></li><li><a href="#c-split">Photo and text</a></li><li><a href="#c-band">Photo band</a></li><li><a href="#c-list">Idea list</a></li><li><a href="#c-person">Team member</a></li><li><a href="#c-program">Program card</a></li><li><a href="#c-quote">Pull quote</a></li><li><a href="#c-give">Giving card</a></li><li><a href="#c-field">Form field</a></li><li><a href="#c-signup">Sign-up form</a></li><li><a href="#c-contact">Contact</a></li><li><a href="#c-footer">Footer</a></li></ul>
+    <p class="sub" style="color:var(--sub);margin-top:24px">Buttons and links are in <a href="#buttons">chapter 07</a>, photo shapes in <a href="#layout">Layout</a>, icons in <a href="#icons">Iconography</a>. The photo is a placeholder.</p>
+    <div class="block comp" id="c-bar">
+      <h3>Announcement bar</h3>
+      <p class="sub">One short line above the header, for the one thing you want everyone to know this month.</p>
+      <div class="c-frame" style=""><div class="c-bar"><span>Be Our Founding Member. Joining is free.</span><a class="tlink" href="#components" style="font-weight:600">Join</a></div></div>
+      <div class="grid g3 cspec"><div><b>Variants</b><p>Shown or hidden.</p></div><div><b>What you can change</b><p>The sentence and its link. Keep it under ten words.</p></div><div><b>Keep fixed</b><p>Sunlight background, Ink 14 / 20 text, one blue link.</p></div></div>
+    </div>
+    <div class="block comp" id="c-header">
+      <h3>Header</h3>
+      <p class="sub">It starts light on the photo, then turns into a full menu bar once people scroll past the hero.</p>
+      <span class="c-lab">Top of page</span><div class="c-frame" style=""><div class="c-hd" style="background:var(--ink)"><svg class="c-logo" viewBox="0 0 875 203" style="--cw:#FFFFFF" role="img" aria-label="Common Sycamore"><use href="#cs-mark"/><use href="#cs-word1"/><use href="#cs-word2"/></svg><a class="btn secondary inv m" href="#components">Give Today</a></div></div><span class="c-lab">After scrolling</span><div class="c-frame" style=""><div class="c-hd"><svg class="c-logo" viewBox="0 0 875 203" style="" role="img" aria-label="Common Sycamore"><use href="#cs-mark"/><use href="#cs-word1"/><use href="#cs-word2"/></svg><span class="mn"><a class="c-ml" href="#components">Vision</a><a class="c-ml" href="#components">Mission</a><a class="c-ml" href="#components">Our Story</a><a class="c-ml" href="#components">Team</a><a class="c-ml" href="#components">Our Work</a><a class="c-ml" href="#components">Connect</a></span><a class="btn primary m c-hg" href="#components">Give Today</a><span class="c-hb"><button class="c-burger" type="button" aria-label="Menu, example"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></span></div></div><div class="c-two"><div><span class="c-lab">Mobile</span><div class="c-frame" style=""><div class="c-hd"><svg class="c-logo" viewBox="0 0 875 203" style="" role="img" aria-label="Common Sycamore"><use href="#cs-mark"/><use href="#cs-word1"/><use href="#cs-word2"/></svg><button class="c-burger" type="button" aria-label="Menu, example"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div></div></div><div><span class="c-lab">Mobile, menu open</span><div class="c-frame" style=""><div class="c-hd"><svg class="c-logo" viewBox="0 0 875 203" style="" role="img" aria-label="Common Sycamore"><use href="#cs-mark"/><use href="#cs-word1"/><use href="#cs-word2"/></svg><button class="c-burger" type="button" aria-label="Menu, example"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div><div class="c-mm"><a class="c-ml" href="#components">Vision</a><a class="c-ml" href="#components">Mission</a><a class="c-ml" href="#components">Our Story</a><a class="c-ml" href="#components">Team</a><a class="c-ml" href="#components">Our Work</a><a class="c-ml" href="#components">Connect</a></div></div></div></div>
+      <div class="grid g3 cspec"><div><b>Variants</b><p>Top of page, After scrolling, Mobile, Mobile menu open.</p></div><div><b>What you can change</b><p>Menu labels and their links, up to six. The button label.</p></div><div><b>Keep fixed</b><p>68px high, logo 38px, bar White at 76% with a 24px blur, no line below. The menu folds under 1080px. Menu links are Ink and turn blue on hover.</p></div></div>
+    </div>
+    <div class="block comp" id="c-hero">
+      <h3>Hero</h3>
+      <p class="sub">The first screen: one portrait, three short lines, two actions.</p>
+      <div class="c-frame" style=""><div class="c-hero"><img data-photo alt=""><div class="c-shade"></div><div class="c-hin"><p class="c-disp">Claim your story.<br>Use your gifts.<br>Expand what is possible.</p><div class="c-row"><a class="btn primary" href="#components">Join as a Founding Member</a><a class="lnk leaf on" href="#components">Explore our work<i><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></i></a></div></div></div></div>
+      <div class="grid g3 cspec"><div><b>Variants</b><p>Desktop, with the words beside the face. Mobile, with the words below it.</p></div><div><b>What you can change</b><p>The photo, the lines, both actions.</p></div><div><b>Keep fixed</b><p>Display type in White. The photo fades to Ink behind the words. Text never covers the face. One Primary button and one Leaf link.</p></div></div>
+    </div>
+    <div class="block comp" id="c-quick">
+      <h3>Quick links</h3>
+      <p class="sub">Six shortcuts along the bottom of the hero.</p>
+      <div class="c-frame" style=""><div class="c-qls"><a class="c-ql" href="#components"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2M16 4.2a4 4 0 0 1 0 7.6M22 21v-2a5 5 0 0 0-3.5-4.8"/></svg>Vision</a><a class="c-ql" href="#components"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v13M12 7a4 4 0 0 0-4-3H2v14h7a3 3 0 0 1 3 2 3 3 0 0 1 3-2h7V4h-6a4 4 0 0 0-4 3z"/></svg>Our Story</a><a class="c-ql" href="#components"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1M12 18v4M8 22h8"/></svg>Podcast</a><a class="c-ql" href="#components"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 5.6a5.5 5.5 0 0 0-7.8 0L12 6.6l-1-1a5.5 5.5 0 0 0-7.8 7.8L12 22l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/></svg>Community</a><a class="c-ql" href="#components"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7z"/></svg>Give</a><a class="c-ql" href="#components"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>Connect</a></div></div>
+      <div class="grid g3 cspec"><div><b>Variants</b><p>Six in a row on desktop, three by two on mobile.</p></div><div><b>What you can change</b><p>Icon, label and link. Icons come from the UI icon set.</p></div><div><b>Keep fixed</b><p>24px icon with a 2px stroke, 14 / 20 Medium label, 8px between them. White on Ink.</p></div></div>
+    </div>
+    <div class="block comp" id="c-heading">
+      <h3>Section heading</h3>
+      <p class="sub">The same opening for every section, so people can scan the page.</p>
+      <div class="grid g2"><div class="c-frame" style=""><div class="c-pad"><p class="c-eb" style="">Our mission</p><p class="c-title">Why we exist</p><p class="c-large">Common Sycamore brings visibility and voice to diverse Asian American experiences.</p><a class="lnk leaf " href="#components">See our work<i><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></i></a></div></div><div class="c-frame" style=""><div class="c-pad" style="background:var(--ink);color:#fff"><p class="c-eb" style="color:#fff">Our communities</p><p class="c-title">Whose experiences we center</p><p class="c-large">Our programs are open to individuals of all backgrounds.</p></div></div></div>
+      <div class="grid g3 cspec"><div><b>Variants</b><p>On light, On dark. Eyebrow, text and link can each be turned off.</p></div><div><b>What you can change</b><p>Eyebrow, title, text, link.</p></div><div><b>Keep fixed</b><p>Eyebrow 16px above the title, text and link 24px apart. Leave the eyebrow out when it would repeat the title.</p></div></div>
+    </div>
+    <div class="block comp" id="c-split">
+      <h3>Photo and text</h3>
+      <p class="sub">Half photo, half words. Two forms: contained, or edge to edge.</p>
+      <span class="c-lab">Contained</span><div class="c-frame" style=""><div class="c-split in"><img data-photo alt="" style="aspect-ratio:1/1;border-radius:50% 50% 50% 0"><div><p class="c-eb" style="">Our mission</p><p class="c-title">Why we exist</p><p class="c-large">We cultivate communities of connection and support.</p></div></div></div><span class="c-lab">Edge to edge</span><div class="c-frame" style=""><div class="c-split"><img data-photo alt="" style="height:460px"><div class="c-pad"><p class="c-eb" style="">Our story</p><p class="c-title">Story of the name</p><p class="c-lead">A sycamore grows wide. Its branches make shade for whoever is near.</p></div></div></div>
+      <div class="grid g3 cspec"><div><b>Variants</b><p>Contained with any mask shape, Edge to edge with a plain rectangle. Photo left or right.</p></div><div><b>What you can change</b><p>Photo, shape, text.</p></div><div><b>Keep fixed</b><p>Two equal columns, 64px apart when contained. They stack on mobile with the photo first.</p></div></div>
+    </div>
+    <div class="block comp" id="c-band">
+      <h3>Photo band</h3>
+      <p class="sub">A full-width photo that settles into Ink, for the section that needs the most weight.</p>
+      <div class="c-frame" style=""><div class="c-band"><img data-photo alt=""><div class="c-shade up"></div><div class="c-bin"><p class="c-eb" style="color:#fff">Our communities</p><p class="c-title">Whose experiences we center</p><div class="c-cols"><p>Asian American includes people of East, Southeast, South, Central and West Asian heritage.</p><p>We recognize the diversity of experiences across generations, language and faith.</p></div></div></div></div>
+      <div class="grid g3 cspec"><div><b>Variants</b><p>One or two columns of text.</p></div><div><b>What you can change</b><p>Photo, eyebrow, title, text.</p></div><div><b>Keep fixed</b><p>Use it once per page. White text at 20 / 32, with a thin line under the title.</p></div></div>
+    </div>
+    <div class="block comp" id="c-list">
+      <h3>Idea list</h3>
+      <p class="sub">Large words instead of cards, for up to six short ideas.</p>
+      <div class="c-frame" style=""><div class="c-pad" style="background:var(--blue-50)"><ul class="c-list"><li>Dialogue and reflection</li><li>Community building</li><li>Creative expression and storytelling</li></ul></div></div>
+      <div class="grid g3 cspec"><div><b>Variants</b><p>On Blue 50, On White.</p></div><div><b>What you can change</b><p>The lines. Keep each one under six words.</p></div><div><b>Keep fixed</b><p>List type 36 / 44, 1px Ink line above each item, 20px above and below. Not clickable, so never blue.</p></div></div>
+    </div>
+    <div class="block comp" id="c-person">
+      <h3>Team member</h3>
+      <p class="sub">A portrait, a name and a role.</p>
+      <div class="c-frame" style=""><div class="c-pad c-team" style="background:var(--stone)"><div><img data-photo alt=""><p class="c-name">Full name</p><p class="c-role">Executive Director</p></div><div><img data-photo alt=""><p class="c-name">Full name</p><p class="c-role">Board Chair</p></div><div><img data-photo alt=""><p class="c-name">Full name</p><p class="c-role">Board Member</p></div><div><img data-photo alt=""><p class="c-name">Full name</p><p class="c-role">Program Manager</p></div></div></div>
+      <div class="grid g3 cspec"><div><b>Variants</b><p>Raised, Dropped. They alternate across the row.</p></div><div><b>What you can change</b><p>Photo, name, role.</p></div><div><b>Keep fixed</b><p>4:5 arch, face in the middle third, looking at the camera. Name 24 / 32, role 16 / 24. The drop is 64px, or 32px on mobile.</p></div></div>
+    </div>
+    <div class="block comp" id="c-program">
+      <h3>Program card</h3>
+      <p class="sub">One program: photo, status, name and one sentence.</p>
+      <div class="c-frame" style=""><div class="c-pad c-prog"><div><img data-photo alt=""><p class="c-eb" style="">Launching soon</p><p class="c-item">Podcast: Impossible Feelings</p><p class="c-large">Honest conversations through the lens of diverse Asian American experiences.</p></div><div><img data-photo alt=""><p class="c-eb" style="">Now forming</p><p class="c-item">Breast Cancer Community</p><p class="c-large">Connection and support for young Asian American adults under 50.</p><a class="lnk leaf " href="#components">Get involved<i><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></i></a></div></div></div>
+      <div class="grid g3 cspec"><div><b>Variants</b><p>With a link, Without a link. Wide (7 columns), Narrow (5 columns).</p></div><div><b>What you can change</b><p>Photo, status, name, sentence, link.</p></div><div><b>Keep fixed</b><p>24px corners. No box and no shadow. Leave the link out until people can really do something.</p></div></div>
+    </div>
+    <div class="block comp" id="c-quote">
+      <h3>Pull quote</h3>
+      <p class="sub">One voice, set large and quiet.</p>
+      <div class="c-frame" style=""><div class="c-pad" style="text-align:center"><svg viewBox="0 0 86 54" style="width:80px;margin:0 auto;display:block" aria-hidden="true"><use href="#cs-quote"/></svg><p class="c-title" style="margin:32px auto;max-width:18em">I did not know how much I had to say until someone asked.</p><b class="c-role" style="font-weight:600;color:var(--ink);display:block">Full name</b><span class="c-role">Community Member</span></div></div>
+      <div class="grid g3 cspec"><div><b>Variants</b><p>One only.</p></div><div><b>What you can change</b><p>The words, the name, the role. Use real words, with permission.</p></div><div><b>Keep fixed</b><p>Quote pictogram 80px, 32px between the parts. No quotation marks, no portrait. Once per page.</p></div></div>
+    </div>
+    <div class="block comp" id="c-give">
       <h3>Giving card</h3>
-      <p class="sub">Three levels that look different because they do different things. Amounts here are examples.</p>
+      <p class="sub">Three levels that look different because they do different things. This one works: try Monthly and Other. Amounts are examples, and nothing is charged.</p>
       <div class="grid g2">
-        <div class="gpad" style="background:var(--pink-100);border-radius:var(--r-lg);padding:32px;display:grid;place-items:center"><div class="gcard" aria-hidden="true"><div class="gsw"><span class="on">One-time</span><span>Monthly</span></div><div style="display:grid;gap:16px"><b style="font-weight:500">Choose a one-time gift</b><div class="gam"><span class="btn secondary m">$50</span><span class="btn secondary m sel">$100</span><span class="btn secondary m">$250</span><span class="btn secondary m">Other</span></div></div><div style="display:grid;gap:16px;text-align:center"><span class="btn primary" style="justify-content:center">Give $100 once</span><span style="font-size:14px;line-height:20px;color:var(--sub)">You’ll finish on Stripe’s secure page.</span></div></div></div>
+        <div class="gpad" style="background:var(--pink-100);border-radius:var(--r-lg);padding:32px;display:grid;place-items:center"><div class="gcard" id="gcard"><div class="gsw" role="group" aria-label="How often, example"><button type="button" data-f="once" aria-pressed="true">One-time</button><button type="button" data-f="month" aria-pressed="false">Monthly</button></div><div style="display:grid;gap:16px"><b id="gask" style="font-weight:500">Choose a one-time gift</b><div class="gam" role="group" aria-labelledby="gask"></div></div><div style="display:grid;gap:16px;text-align:center"><button type="button" class="btn primary" id="ggo" style="justify-content:center">Give $100 once</button><span id="gnote" style="font-size:14px;line-height:20px;color:var(--sub)">You’ll finish on Stripe’s secure page.</span></div></div></div>
         <div class="panel"><div class="spec-list" style="margin-top:0;gap:16px">
           <span><b>1. Switch.</b> One-time or Monthly. One bar in two halves, one always on, selected half in Ink. It changes every amount below.</span>
           <span><b>2. Choice.</b> Separate Secondary pills, 44px high. The selected one has a Blue 100 fill and a 2px border. The label repeats the switch: “Choose a monthly gift”, “$25 / mo”.</span>
@@ -1078,24 +1199,29 @@ footer .bottom{margin-top:64px;padding-top:24px;border-top:1px solid var(--n200)
       </div>
     </div>
 
-    <div class="block">
-      <h3>Forms and contact</h3>
-      <p class="sub">On the website, fields are a single line, so a short form feels light. The pill input in <a href="#layout">Corner radius</a> stays for tools and longer forms.</p>
-      <div class="grid g2">
-        <div class="panel"><div class="grid g2"><div class="ufield">First name<span class="in"></span></div><div class="ufield">Last name<span class="in"></span></div></div><div class="ufield" style="margin-top:24px">Email<span class="in"></span></div></div>
-        <div class="panel"><div class="spec-list" style="margin-top:0">
-          <span>Label in Plex Medium 14 / 20, always visible, 8px above the field.</span>
-          <span>Field 44px high, text 20 / 28, 1px Ink line below. 24px between fields.</span>
-          <span>Focus uses the 3px blue ring. An error turns the line red, 2px, and says in words what to fix.</span>
-          <span>One form per page. Ask only for what you need. General contact is one large email address, not a second form.</span>
-        </div></div>
-      </div>
+    <div class="block comp" id="c-field">
+      <h3>Form field</h3>
+      <p class="sub">A single line, so a short form feels light.</p>
+      <div class="c-frame" style=""><div class="c-pad"><div class="grid g4"><label class="c-field">Default<input type="text" autocomplete="off"></label><label class="c-field">Focused<input type="text" autocomplete="off" class="foc"></label><label class="c-field">Filled<input type="text" autocomplete="off" value="Grace"></label><label class="c-field">Error<input type="text" autocomplete="off" class="err" aria-invalid="true" value="grace@"><span>Enter an email like name@example.com.</span></label></div></div></div>
+      <div class="grid g3 cspec"><div><b>Variants</b><p>Default, Focused, Filled, Error.</p></div><div><b>What you can change</b><p>Label, field type, error sentence.</p></div><div><b>Keep fixed</b><p>Label always visible, 14 / 20 Medium, 8px above. Field 44px high, 20 / 28 text, 1px Ink line. An error is a 2px red line plus words that say how to fix it.</p></div></div>
     </div>
-
-    <div class="block">
-      <h3>Pull quote</h3>
-      <p class="sub">One per page, centered, between two busier sections. Quote pictogram 80px wide, quote at the section title size, then the name in Plex SemiBold 16 / 24 and the role below it. 32px between each. No quotation marks and no portrait.</p>
-      <div class="panel" style="text-align:center;padding:clamp(32px,6vw,80px)"><svg viewBox="0 0 86 54" style="width:80px;margin:0 auto;display:block" aria-hidden="true"><use href="#cs-quote"/></svg><div style="font-family:var(--serif);font-weight:400;font-size:clamp(36px,28.6px + 1.9vw,56px);line-height:1.15;letter-spacing:-.015em;margin:32px auto;max-width:18em;text-wrap:balance">I did not know how much I had to say until someone asked.</div><b style="font-weight:600;display:block;font-size:16px;line-height:24px">Name</b><span style="font-size:16px;line-height:24px;color:var(--sub)">Role</span></div>
+    <div class="block comp" id="c-signup">
+      <h3>Sign-up form</h3>
+      <p class="sub">Three fields and one button. It is the only form on the page.</p>
+      <div class="c-frame" style=""><div class="c-pad c-sign"><div><p class="c-title">Be our founding member</p><p class="c-lead">Every tree starts with its roots. Join our first circle of founding members.</p></div><div style="display:grid;gap:24px"><div class="grid g2"><label class="c-field">First name<input type="text" autocomplete="off"></label><label class="c-field">Last name<input type="text" autocomplete="off"></label></div><label class="c-field">Email<input type="email" autocomplete="off"></label><div style="margin-top:8px"><button class="btn primary" type="button">Join as a Founding Member</button></div><span class="c-cap">Unsubscribe anytime.</span></div></div></div>
+      <div class="grid g3 cspec"><div><b>Variants</b><p>Two columns on desktop, one on mobile.</p></div><div><b>What you can change</b><p>Title, text, button label.</p></div><div><b>Keep fixed</b><p>Ask only for what you need. 24px between fields, 32px before the button. The button says what happens.</p></div></div>
+    </div>
+    <div class="block comp" id="c-contact">
+      <h3>Contact</h3>
+      <p class="sub">An address people can use straight away, instead of a second form.</p>
+      <div class="c-frame" style=""><div class="c-pad c-sign" style="background:var(--stone)"><p class="c-title">Connect with us</p><div><p class="c-large" style="margin:0 0 32px">We welcome conversations with individuals, communities, and organizations.</p><div style="border-top:1px solid var(--ink);padding-top:32px"><p class="c-large" style="margin:0 0 8px">We would love to hear from you.</p><a class="tlink c-mail" href="mailto:hello@commonsycamore.org">hello@commonsycamore.org</a></div></div></div></div>
+      <div class="grid g3 cspec"><div><b>Variants</b><p>One only.</p></div><div><b>What you can change</b><p>Text and address.</p></div><div><b>Keep fixed</b><p>Address in Fraunces at item title size, on one line, underlined.</p></div></div>
+    </div>
+    <div class="block comp" id="c-footer">
+      <h3>Footer</h3>
+      <p class="sub">A quiet close with every link and the legal line.</p>
+      <div class="c-frame" style=""><div class="c-foot"><div class="c-ft"><svg class="c-logo" viewBox="0 0 875 203" style="--cw:#FFFFFF" role="img" aria-label="Common Sycamore"><use href="#cs-mark"/><use href="#cs-word1"/><use href="#cs-word2"/></svg><p>Bringing visibility and voice to diverse Asian American experiences</p></div><div class="c-fc"><div><p class="c-eb" style="color:#CCBFB6">Explore</p><a class="c-fl" href="#components">Vision</a><a class="c-fl" href="#components">Mission</a><a class="c-fl" href="#components">Our Story</a><a class="c-fl" href="#components">Team</a><a class="c-fl" href="#components">Our Work</a></div><div><p class="c-eb" style="color:#CCBFB6">Get involved</p><a class="c-fl" href="#components">Be Our Founding Member</a><a class="c-fl" href="#components">Podcast</a><a class="c-fl" href="#components">Breast Cancer Community</a><a class="c-fl" href="#components">Give Today</a></div><div><p class="c-eb" style="color:#CCBFB6">Contact</p><a class="c-fl" href="#components">hello@commonsycamore.org</a><a class="c-fl" href="#components">admin@commonsycamore.org</a></div></div><p class="c-cap" style="color:#fff">©2026 Common Sycamore. Common Sycamore is a 501(c)(3) nonprofit organization.</p></div></div>
+      <div class="grid g3 cspec"><div><b>Variants</b><p>Three columns on desktop, one on mobile.</p></div><div><b>What you can change</b><p>Links and the legal line.</p></div><div><b>Keep fixed</b><p>Ink background, full color on dark logo at 44px, White links at 16 / 24.</p></div></div>
     </div>
   </div>
 </section>
@@ -1981,6 +2107,25 @@ footer .bottom{margin-top:64px;padding-top:24px;border-top:1px solid var(--n200)
     render();
   }
 
+})();
+</script>
+<script>
+(() => {
+  const g = document.getElementById('gcard'); if (!g) return;
+  const A = { once: ['$50', '$100', '$250', 'Other'], month: ['$10', '$25', '$50', '$100'] }, pick = { once: 1, month: 1 };
+  let f = 'once'; const box = g.querySelector('.gam');
+  const draw = () => {
+    const a = A[f], n = pick[f], other = a[n] === 'Other';
+    g.querySelectorAll('.gsw button').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === f));
+    if (box.dataset.f !== f) { box.dataset.f = f; box.innerHTML = a.map((t, i) => `<button type="button" class="btn secondary m" data-i="${i}">${t}${f === 'month' ? ' / mo' : ''}</button>`).join(''); }
+    box.querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-pressed', i === n));
+    g.querySelector('#gask').textContent = f === 'once' ? 'Choose a one-time gift' : 'Choose a monthly gift';
+    g.querySelector('#ggo').textContent = other ? 'Give another amount' : `Give ${a[n]} ${f === 'once' ? 'once' : 'every month'}`;
+    g.querySelector('#gnote').textContent = other ? 'You’ll enter your amount on Stripe’s secure page.' : 'You’ll finish on Stripe’s secure page.';
+  };
+  g.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.f) f = b.dataset.f; else if (b.dataset.i) pick[f] = +b.dataset.i; draw(); });
+  document.getElementById('components').addEventListener('click', e => { const a = e.target.closest('.c-frame a'); if (a) e.preventDefault(); });
+  draw();
 })();
 </script>
 </body>
