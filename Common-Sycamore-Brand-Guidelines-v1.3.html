@@ -11,6 +11,7 @@
 /* Layout: a brand-guide website. Sticky section nav, one wide column per chapter, live specimens built from the system's own tokens. Single light theme by design: the brand is presented on white, with its own black chapters. */
 :root{
   color-scheme: light;
+  --hero-website:clamp(44px,27.7px + 4.19vw,88px);
   --blue:#1327EB; --blue-600:#1022CC; --blue-50:#ECEEFD; --blue-100:#D9DCFC; --blue-700:#0E1DAC;
   --yellow:#F5D100; --yellow-100:#FEF8D9;
   --pink:#FD9EFF; --pink-100:#FFEFFF;
@@ -338,7 +339,7 @@ footer .bottom{margin-top:64px;padding-top:24px;border-top:1px solid var(--n200)
 .dl-bar .btn svg{width:18px;height:18px}
 .dl-bar .btn[aria-busy="true"]{opacity:.7;cursor:progress}
 .dl-table{display:grid;gap:12px}
-.dl-row{display:grid;grid-template-columns:minmax(180px,220px) repeat(3,minmax(0,1fr));gap:16px;padding:16px;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--white)}
+.dl-row{display:grid;grid-template-columns:minmax(150px,180px) repeat(4,minmax(0,1fr));gap:16px;padding:16px;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--white)}
 .dl-name{display:grid;gap:4px;align-content:center;padding:4px 8px}
 .dl-name b{font-weight:600}
 .dl-name span{color:var(--muted);font-size:15px;line-height:1.45}
@@ -357,7 +358,7 @@ footer .bottom{margin-top:64px;padding-top:24px;border-top:1px solid var(--n200)
 .icon-tile .dl-btns{justify-content:center;gap:6px}
 .picto .dl-btns{margin-top:14px}
 .dl-note{color:var(--muted);font-size:15px;margin-top:12px}
-@media (max-width:960px){ .dl-row{grid-template-columns:repeat(3,minmax(0,1fr))} .dl-name{grid-column:1/-1;padding:4px} }
+@media (max-width:960px){ .dl-row{grid-template-columns:repeat(2,minmax(0,1fr))} .dl-name{grid-column:1/-1;padding:4px} }
 @media (max-width:600px){ .dl-row{grid-template-columns:1fr} .dl-bar{padding:16px} .dl-bar .btn{width:100%;justify-content:center} }
 .dl-bar .mseg button{white-space:nowrap}
 .dl-notes{flex-basis:100%}
@@ -378,7 +379,7 @@ footer .bottom{margin-top:64px;padding-top:24px;border-top:1px solid var(--n200)
 
 /* ---------- Buttons and links (1.3): one rule set for every control on this page ---------- */
 :root{
-  --ctl-primary:#1327EB; --ctl-primary-hover:#1022CC; --ctl-primary-active:#0E1DAC;
+  --ctl-primary:#1327EB; --ctl-primary-hover:#0E1DAC; --ctl-primary-active:#0B178D;
   --ctl-secondary-hover:#F1EDEA; --ctl-secondary-active:#E7DCD8;
   --ctl-disabled-bg:#E7DCD8; --ctl-disabled-fg:#6D6560; --ctl-disabled-line:#CCBFB6; --ctl-disabled-link:#89807A;
   --focus-ring:#1327EB; --ctl-ease:120ms ease;
@@ -405,12 +406,20 @@ footer .bottom{margin-top:64px;padding-top:24px;border-top:1px solid var(--n200)
 .btn.primary:hover,.btn.primary.is-hover{background:var(--ctl-primary-hover)}
 .btn.primary:active,.btn.primary.is-active{background:var(--ctl-primary-active)}
 
-/* Secondary (also the download, copy and unselected toggle buttons) */
-.btn.secondary,.dl-b,.copy{background:var(--white);color:var(--ink);border:0;box-shadow:inset 0 0 0 1.5px var(--ink)}
-.btn.secondary:hover,.btn.secondary.is-hover,.dl-b:hover,.copy:hover{background:var(--ctl-secondary-hover);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
-.btn.secondary:active,.btn.secondary.is-active,.dl-b:active,.copy:active{background:var(--ctl-secondary-active)}
+/* Secondary: blue, because blue means clickable */
+.btn.secondary{background:transparent;color:var(--ctl-primary);border:0;box-shadow:inset 0 0 0 1.5px var(--ctl-primary)}
+.btn.secondary:hover,.btn.secondary.is-hover{background:var(--blue-100);color:var(--ctl-primary);box-shadow:inset 0 0 0 1.5px var(--ctl-primary)}
+.btn.secondary:active,.btn.secondary.is-active{background:var(--blue-100);color:var(--ctl-primary-hover);box-shadow:inset 0 0 0 1.5px var(--ctl-primary-hover)}
+.btn.secondary.inv{color:#fff;box-shadow:inset 0 0 0 1.5px #fff}
+.btn.secondary.inv:hover,.btn.secondary.inv.is-hover{background:#fff;color:var(--ink)}
+.btn.secondary.inv.is-active{background:#E7DCD8;color:var(--ink);box-shadow:none}
 
-/* Toggles: segmented controls and section nav. Unselected follows Secondary, selected follows Primary */
+/* Neutral (also the download, copy and unselected toggle buttons) */
+.btn.neutral,.dl-b,.copy{background:var(--white);color:var(--ink);border:0;box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn.neutral:hover,.btn.neutral.is-hover,.dl-b:hover,.copy:hover{background:var(--ctl-secondary-hover);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn.neutral:active,.btn.neutral.is-active,.dl-b:active,.copy:active{background:var(--ctl-secondary-active)}
+
+/* Toggles: segmented controls and section nav. Unselected follows Neutral, selected follows Primary */
 .mseg button{color:var(--ink);background:transparent}
 .mseg button:hover{background:var(--ctl-secondary-hover)}
 .mseg button:active{background:var(--ctl-secondary-active)}
@@ -436,7 +445,7 @@ footer .bottom{margin-top:64px;padding-top:24px;border-top:1px solid var(--n200)
 
 /* Disabled: last, so it wins over hover and active */
 .btn.primary:disabled,.btn.primary[aria-disabled="true"],.btn.primary.is-disabled{background:var(--ctl-disabled-bg);color:var(--ctl-disabled-fg);box-shadow:none;cursor:not-allowed;opacity:1}
-.btn.secondary:disabled,.btn.secondary[aria-disabled="true"],.btn.secondary.is-disabled,.dl-b:disabled,.copy:disabled{background:var(--white);color:var(--ctl-disabled-link);box-shadow:inset 0 0 0 1.5px var(--ctl-disabled-line);cursor:not-allowed;opacity:1}
+.btn.secondary:disabled,.btn.secondary[aria-disabled="true"],.btn.secondary.is-disabled,.btn.neutral:disabled,.btn.neutral.is-disabled,.dl-b:disabled,.copy:disabled{background:var(--white);color:var(--ctl-disabled-link);box-shadow:inset 0 0 0 1.5px var(--ctl-disabled-line);cursor:not-allowed;opacity:1}
 .mseg button:disabled{background:transparent;color:var(--ctl-disabled-link);cursor:not-allowed}
 .lnk[aria-disabled="true"],.lnk.is-disabled,.tlink[aria-disabled="true"],.tlink.is-disabled{color:var(--ctl-disabled-link);text-decoration-color:transparent;cursor:not-allowed}
 .dl-bar .btn:disabled{opacity:1}
@@ -465,6 +474,24 @@ footer .bottom{margin-top:64px;padding-top:24px;border-top:1px solid var(--n200)
 .states .tok b{display:inline;font-size:inherit}
 .states .cell > span:first-child{display:block}
 
+/* ---- website chapter ---- */
+.lnk.leaf{gap:12px}.lnk.leaf i{flex:none;display:grid;place-items:center;width:46px;height:32px;border-radius:19px 16px 16px 0;background:currentColor}.lnk.leaf i svg{color:#fff}
+.states td.dk{background:var(--ink)}.states td.dk .tok,.states td.dk .tok b{color:#fff}.states td.dk .is-focus{outline-color:#fff}
+.states td.dk .btn.secondary.is-disabled{background:transparent;color:#89807A;box-shadow:inset 0 0 0 1.5px #89807A}
+.eyebrow.web{font-size:11px;line-height:16px;letter-spacing:.1em;color:var(--sub)}
+.token-table.web{min-width:640px}.web td{vertical-align:middle}.token-table.web td:first-child{font-family:inherit;font-size:inherit;font-weight:500}.web .bar{display:block;height:12px;background:var(--ink)}
+.webrow{display:grid;grid-template-columns:240px minmax(0,1fr);gap:16px 32px;padding-block:24px;border-top:1px solid var(--line);align-items:baseline}
+.webrow .mono{display:block}
+.webrow > div:last-child{overflow-wrap:anywhere}
+.hdemo{border-radius:var(--r-lg);overflow:hidden;border:1px solid var(--line)}
+.hdemo > div{height:68px;padding:0 24px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.hdemo svg{height:38px;width:auto}.hdemo .mn{display:flex;gap:24px;font-weight:500;font-size:16px}.hdemo .btn{flex:none}
+.gcard{display:grid;gap:32px;padding:32px;border-radius:24px;background:var(--white);max-width:560px;width:100%;box-sizing:border-box}
+.gsw{display:grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:999px;background:var(--stone)}.gsw span{min-height:44px;display:grid;place-items:center;border-radius:999px;font-weight:500;font-size:16px;color:var(--sub)}.gsw .on{background:var(--ink);color:#fff}
+.gam{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.gam .btn{justify-content:center;padding:12px 4px;min-height:44px}.gam .sel{background:var(--blue-100);box-shadow:inset 0 0 0 2px var(--blue)}
+.ufield{display:grid;gap:8px;font:500 14px/20px var(--sans)}.ufield span.in{height:44px;border-bottom:1px solid var(--ink)}
+@media (max-width:860px){.hdemo .mn{display:none}}
+@media (max-width:640px){.webrow{grid-template-columns:1fr}.gcard{padding:20px}.gam{grid-template-columns:1fr 1fr}.g2 .gpad{padding:20px}}
 </style>
 </head>
 <body>
@@ -504,6 +531,7 @@ footer .bottom{margin-top:64px;padding-top:24px;border-top:1px solid var(--n200)
       <li><a class="link" href="#icons">Icons</a></li>
       <li><a class="link" href="#layout">Layout</a></li>
       <li><a class="link" href="#buttons">Buttons</a></li>
+      <li><a class="link" href="#website">Website</a></li>
     </ul>
   </div>
 </header>
@@ -640,10 +668,11 @@ footer .bottom{margin-top:64px;padding-top:24px;border-top:1px solid var(--n200)
     </div>
 
     <div class="block">
-      <h3>Color versions</h3>
-      <p class="sub">Full color on white and light neutrals. Grayscale where color printing is unavailable. On photos and dark backgrounds, use grayscale on black so each shape keeps its own tone.</p>
-      <div class="grid g3">
+      <h3>Color versions<span class="badge new">Updated in 1.3</span></h3>
+      <p class="sub">Full color is the first choice everywhere. On white and light neutrals the wordmark is Ink. On photos and dark backgrounds the shapes keep their colors and the wordmark turns White. Use the two grayscale versions where color printing is unavailable.</p>
+      <div class="grid g2">
         <div><div class="stage"><svg class="logo-svg" viewBox="-20 -20 915 243" role="img" aria-label="Full color logo"><use href="#cs-mark"/><use href="#cs-word1"/><use href="#cs-word2"/></svg></div><div class="cap"><b>Full color</b><span>The default on white and light neutrals.</span></div></div>
+        <div><div class="stage black"><svg class="logo-svg" viewBox="-20 -20 915 243" style="--cw:#FFFFFF" role="img" aria-label="Full color on dark logo"><use href="#cs-mark"/><use href="#cs-word1"/><use href="#cs-word2"/></svg></div><div class="cap"><b>Full color on dark</b><span>Website header on photos, the footer, any dark background.</span></div></div>
         <div><div class="stage"><svg class="logo-svg" viewBox="-20 -20 915 243" style="--cb:#3D3D3D;--cy:#C9C9C9;--cp:#999999" role="img" aria-label="Grayscale logo"><use href="#cs-mark"/><use href="#cs-word1"/><use href="#cs-word2"/></svg></div><div class="cap"><b>Grayscale</b><span class="mono">#3D3D3D · #C9C9C9 · #999999</span></div></div>
         <div><div class="stage black"><svg class="logo-svg" viewBox="-20 -20 915 243" style="--cb:#FFFFFF;--cy:#CFCFCF;--cp:#9E9E9E;--cw:#FFFFFF" role="img" aria-label="Grayscale on black logo"><use href="#cs-mark"/><use href="#cs-word1"/><use href="#cs-word2"/></svg></div><div class="cap"><b>Grayscale on black</b><span class="mono">#FFFFFF · #CFCFCF · #9E9E9E</span></div></div>
       </div>
@@ -657,7 +686,7 @@ footer .bottom{margin-top:64px;padding-top:24px;border-top:1px solid var(--n200)
         <div class="dont"><div class="stage"><svg class="logo-svg" viewBox="-20 -60 915 323" aria-hidden="true"><g transform="rotate(-90 127 101)"><use href="#cs-mark"/></g><use href="#cs-word1"/><use href="#cs-word2"/></svg></div><p class="x"><i></i>Don’t rotate, rearrange or separate the shapes.</p></div>
         <div class="dont"><div class="stage"><svg class="logo-svg" viewBox="-20 -20 915 243" preserveAspectRatio="none" style="height:90px;filter:drop-shadow(6px 8px 6px rgba(0,0,0,.35))" aria-hidden="true"><use href="#cs-mark"/><use href="#cs-word1"/><use href="#cs-word2"/></svg></div><p class="x"><i></i>Don’t stretch the logo or add shadows and effects.</p></div>
         <div class="dont"><div class="stage"><svg class="logo-svg" viewBox="-20 -20 915 243" aria-hidden="true"><use href="#cs-mark"/><text x="300" y="88" font-family="Georgia, serif" font-weight="700" font-size="86" fill="#1C1917">Common</text><text x="300" y="190" font-family="Georgia, serif" font-weight="700" font-size="86" fill="#1C1917">Sycamore</text></svg></div><p class="x"><i></i>Don’t retype the wordmark or set it in another font.</p></div>
-        <div class="dont"><div class="stage photo" data-photo-bg><svg class="logo-svg" viewBox="-20 -20 915 243" aria-hidden="true"><use href="#cs-mark"/><use href="#cs-word1"/><use href="#cs-word2"/></svg></div><p class="x"><i></i>Don’t place the full-color logo on photos. Use grayscale on black.</p></div>
+        <div class="dont"><div class="stage photo" data-photo-bg><svg class="logo-svg" viewBox="-20 -20 915 243" aria-hidden="true"><use href="#cs-mark"/><use href="#cs-word1"/><use href="#cs-word2"/></svg></div><p class="x"><i></i>Don’t use the Ink wordmark on photos or dark backgrounds. Use full color on dark.</p></div>
         <div class="dont"><div class="stage" style="justify-items:start;padding:12px"><div style="display:flex;align-items:center;gap:4px;width:100%"><svg viewBox="0 0 875 203" style="width:62%" aria-hidden="true"><use href="#cs-mark"/><use href="#cs-word1"/><use href="#cs-word2"/></svg><span style="font-weight:600;font-size:clamp(14px,1.6vw,20px);line-height:1.1">Spring Gathering<br>April 26</span></div></div><p class="x"><i></i>Don’t crowd the logo. Keep X clear on every side.</p></div>
       </div>
     </div>
@@ -714,8 +743,8 @@ footer .bottom{margin-top:64px;padding-top:24px;border-top:1px solid var(--n200)
     </div>
 
     <div class="block">
-      <h3>Roles</h3>
-      <p class="sub">Components use roles, not raw colors. A few of the 36 color tokens:</p>
+      <h3>Roles<span class="badge new">Updated in 1.3</span></h3>
+      <p class="sub">Components use roles, not raw colors. The color tokens you will use most:</p>
       <div class="tablebox"><table class="token-table"><thead><tr><th>Token</th><th>Value</th><th>Use</th></tr></thead><tbody id="tokens"></tbody></table></div>
     </div>
 
@@ -767,7 +796,7 @@ footer .bottom{margin-top:64px;padding-top:24px;border-top:1px solid var(--n200)
     </div>
 
     <div class="block">
-      <h3>Secondary typeface<span class="badge new">New in 1.1</span></h3>
+      <h3>Secondary typeface<span class="badge new">Updated in 1.3</span></h3>
       <p class="sub">Fraunces is a soft, warm serif whose rounded terminals echo the leaves of the mark. It sits beside Plex Sans as the expressive voice, and stays in a few places so the two never compete.</p>
       <div class="grid g2">
         <div class="panel"><div class="eyebrow">Secondary typeface</div><div class="serif" style="font-size:clamp(96px,14vw,160px);line-height:1;font-weight:400;margin:16px 0">Aa</div><b class="serif" style="font-size:22px;font-weight:400">Fraunces</b><p style="color:var(--sub);margin-top:8px">Open Font License. Variable font: Regular 400. Set optical size to auto so letterforms adjust from caption to display.</p></div>
@@ -775,7 +804,8 @@ footer .bottom{margin-top:64px;padding-top:24px;border-top:1px solid var(--n200)
           <div class="roles" style="margin-top:20px">
             <div><div><b>Tagline</b><span class="mono">Fraunces 400 · 16–24px</span></div><div class="serif" style="font-size:22px;line-height:1.35">Cultivating courage for Asian Americans</div></div>
             <div><div><b>Display headline</b><span class="mono">Fraunces 400 · 40px and up</span></div><div class="serif" style="font-size:40px;line-height:1.1;font-weight:400">Claim your story.</div></div>
-            <div><div><b>Pull quote</b><span class="mono">Fraunces 400 · 22–28px, with the Quote pictogram</span></div><div><svg class="pq-ic" style="width:36px;margin-bottom:12px" viewBox="0 0 86 54" aria-hidden="true"><use href="#cs-quote"/></svg><div class="serif" style="font-size:24px;line-height:1.4">Courage grows when it is shared.</div></div></div>
+            <div><div><b>Titles on the website</b><span class="mono">Fraunces 400 · 24–56px, see <a href="#website">Website</a></span></div><div class="serif" style="font-size:36px;line-height:1.22;font-weight:400">How we do our work</div></div>
+            <div><div><b>Pull quote</b><span class="mono">Fraunces 400 · 22–28px in print, cards and social, 56 / 64 on the website, with the Quote pictogram</span></div><div><svg class="pq-ic" style="width:36px;margin-bottom:12px" viewBox="0 0 86 54" aria-hidden="true"><use href="#cs-quote"/></svg><div class="serif" style="font-size:24px;line-height:1.4">Courage grows when it is shared.</div></div></div>
           </div>
         </div>
       </div>
@@ -797,17 +827,18 @@ footer .bottom{margin-top:64px;padding-top:24px;border-top:1px solid var(--n200)
         </div>
       </div>
       <div class="grid g2" style="margin-top:24px">
-        <div class="panel flat"><b>Do</b><p style="color:var(--sub);margin-top:8px">Use Fraunces for taglines, display headlines and pull quotes. Keep it at 16px or larger, in Regular. Open every pull quote with the Quote pictogram.</p></div>
+        <div class="panel flat"><b>Do</b><p style="color:var(--sub);margin-top:8px">Use Fraunces for taglines, display headlines, website titles and names, and pull quotes. Keep it at 16px or larger, in Regular. Open every pull quote with the Quote pictogram.</p></div>
         <div class="panel flat"><b>Don’t</b><p style="color:var(--sub);margin-top:8px">Use Fraunces for body text, navigation, buttons, forms or data. Do not mix it with the logo wordmark or set it in bold.</p></div>
       </div>
     </div>
 
     <div class="block">
-      <h3>Hero sizes<span class="badge new">New in 1.1</span></h3>
-      <p class="sub">Hero headlines come in three sizes, matched to how much the page has to say. All three are Fraunces Regular and sit above H1 in the scale. Use one hero per page, and never pair two hero sizes on the same screen.</p>
-      <div class="grid g3">
+      <h3>Hero sizes<span class="badge new">Updated in 1.3</span></h3>
+      <p class="sub">Hero headlines come in four sizes, matched to how much the page has to say. All four are Fraunces Regular and sit above H1 in the scale. Use one hero per page, and never pair two hero sizes on the same screen.</p>
+      <div class="grid g2"><div class="panel"><div class="eyebrow">One-page website</div><div class="mono" style="margin-top:8px">88 / 92 desktop · 44 / 46 mobile</div><p style="color:var(--sub);margin-top:12px">commonsycamore.org. Three short lines share the first screen with a portrait, two actions and the quick links. The giving title uses the same size, so the page has two peaks.</p><p class="mono" style="margin-top:12px">--hero-website</p></div>
+        
         <div class="panel"><div class="eyebrow">Landing page</div><div class="mono" style="margin-top:8px">112 / 116 desktop · 56 / 60 mobile</div><p style="color:var(--sub);margin-top:12px">Program, event and sign-up pages. The headline shares the first screen with a subhead, a form or a primary action, so it steps down one size.</p><p class="mono" style="margin-top:12px">--hero-landing</p></div>
-        <div class="panel"><div class="eyebrow">Homepage</div><div class="mono" style="margin-top:8px">144 / 144 desktop · 64 / 68 mobile</div><p style="color:var(--sub);margin-top:12px">The front door. One short line, two to four words, beside the hero artwork. This is the default hero size.</p><p class="mono" style="margin-top:12px">--hero-home</p></div>
+        <div class="panel"><div class="eyebrow">Homepage</div><div class="mono" style="margin-top:8px">144 / 144 desktop · 64 / 68 mobile</div><p style="color:var(--sub);margin-top:12px">The front door of a site with several pages. One short line, two to four words, beside the hero artwork. This is the default hero size.</p><p class="mono" style="margin-top:12px">--hero-home</p></div>
         <div class="panel"><div class="eyebrow">Campaign hero</div><div class="mono" style="margin-top:8px">176 / 168 desktop · 72 / 72 mobile</div><p style="color:var(--sub);margin-top:12px">Campaign pages, banners and backdrops where the line is the whole message. Tighter leading and tracking hold the words together at poster size. Keep it to six words or fewer.</p><p class="mono" style="margin-top:12px">--hero-campaign</p></div>
       </div>
     </div>
@@ -878,8 +909,8 @@ footer .bottom{margin-top:64px;padding-top:24px;border-top:1px solid var(--n200)
     <div class="chead"><div><div class="num">06</div><h2 id="la-title">Layout</h2></div>
       <p class="lead">Everything sits on a 4px base and an 8px rhythm. The more something acts or represents people, the rounder it gets.</p></div>
     <div class="block" style="margin-top:0">
-      <h3>Spacing</h3>
-      <p class="sub">Space grows with how unrelated two things are: 4–16 inside a component, 16–32 between elements, 40–64 between groups, 96–120 between sections.</p>
+      <h3>Spacing<span class="badge new">Updated in 1.3</span></h3>
+      <p class="sub">Space grows with how unrelated two things are: 4–16 inside a component, 16–32 between elements, 40–64 between groups, 96–120 between sections. The website uses six of these steps, each with one job: see <a href="#website">Website</a>.</p>
       <div id="spacing"></div>
     </div>
     <div class="block">
@@ -900,14 +931,16 @@ footer .bottom{margin-top:64px;padding-top:24px;border-top:1px solid var(--n200)
       </div>
     </div>
     <div class="block">
-      <h3>Image ratios</h3>
-      <p class="sub">Rectangles for editorial photos, brand-shape masks for people. Keep faces in the middle third of an arch or pill, and use one mask shape per section.</p>
+      <h3>Image ratios<span class="badge new">Updated in 1.3</span></h3>
+      <p class="sub">Rectangles for editorial photos, brand-shape masks for people. Keep faces in the middle third of an arch or pill, and use one mask shape per section. A rectangle keeps its 24px corners inside the page margins, and has square corners when it runs to the edge of the screen.</p>
       <div class="ratios">
         <figure><img data-photo alt="" style="width:288px;max-width:100%;aspect-ratio:16/9;border-radius:24px"><figcaption><b>16:9</b><span>Hero media, video</span></figcaption></figure>
         <figure><img data-photo alt="" style="width:240px;aspect-ratio:3/2;border-radius:24px"><figcaption><b>3:2</b><span>Editorial, headers</span></figcaption></figure>
         <figure><img data-photo alt="" style="width:160px;aspect-ratio:1/1;border-radius:24px"><figcaption><b>1:1</b><span>Social, thumbnails</span></figcaption></figure>
         <figure><img data-photo alt="" style="width:160px;aspect-ratio:4/5;border-radius:999px 999px 0 0"><figcaption><b>4:5 arch</b><span>Portraits</span></figcaption></figure>
         <figure><img data-photo alt="" style="width:120px;aspect-ratio:3/5;border-radius:999px"><figcaption><b>3:5 pill</b><span>People in a row</span></figcaption></figure>
+        <figure><img data-photo alt="" style="width:160px;aspect-ratio:1/1;border-radius:50% 50% 50% 0"><figcaption><b>1:1 leaf</b><span>One portrait of people</span></figcaption></figure>
+        <figure><div style="position:relative;width:144px;padding-left:20px"><img data-photo alt="" style="display:block;width:120px;aspect-ratio:3/5;border-radius:999px"><svg viewBox="103.9 0 151 99.1" aria-hidden="true" style="position:absolute;left:0;bottom:3%;width:68px"><path d="M103.896 60.5044C103.896 27.0888 130.985 0 164.401 0H205.348C232.688 0 254.852 22.1635 254.852 49.5036C254.852 76.8437 232.688 99.0072 205.348 99.0072H103.896V60.5044Z" fill="#F5D100"/></svg></div><figcaption><b>3:5 pill and leaf</b><span>Giving, once per page</span></figcaption></figure>
       </div>
     </div>
   </div>
@@ -917,12 +950,12 @@ footer .bottom{margin-top:64px;padding-top:24px;border-top:1px solid var(--n200)
 <section class="chapter" id="buttons" aria-labelledby="b-title">
   <div class="wrap">
     <div class="chead"><div><div class="num">07</div><h2 id="b-title">Buttons and links</h2></div>
-      <p class="lead">Four controls, five states each. Buttons do something; links go somewhere. Every control in these guidelines and on the website follows the same rules, so people always know what will happen when they press.</p></div>
+      <p class="lead">Seven controls, five states each. Buttons do something; links go somewhere. Every control in these guidelines and on the website follows the same rules, so people always know what will happen when they press.</p></div>
 
     <div class="block" style="margin-top:0">
       <h3>States<span class="badge new">New in 1.3</span></h3>
       <p class="sub">Hover, Focused and Active are held still here so you can compare them. Focused is what a keyboard user sees after pressing Tab. Active is the moment of pressing.</p>
-      <div class="tablebox"><table class="states"><thead><tr><th scope="col">Control</th><th scope="col">Default</th><th scope="col">Hover</th><th scope="col">Focused</th><th scope="col">Active</th><th scope="col">Disabled</th></tr></thead><tbody><tr><th scope="row"><b>Primary</b><span>The one main action in a view</span></th><td><div class="cell"><span aria-hidden="true"><span class="btn primary m spec-el">Share your story</span></span><span class="tok"><b>Blue 500</b> #1327EB<br>White text · 8.3:1</span></div></td><td><div class="cell"><span aria-hidden="true"><span class="btn primary m spec-el is-hover">Share your story</span></span><span class="tok"><b>Blue 600</b> #1022CC<br>White text · 9.9:1</span></div></td><td><div class="cell"><span aria-hidden="true"><span class="btn primary m spec-el is-focus">Share your story</span></span><span class="tok">Default colors<br><b>3px Blue 500 ring</b>, 3px gap</span></div></td><td><div class="cell"><span aria-hidden="true"><span class="btn primary m spec-el is-active">Share your story</span></span><span class="tok"><b>Blue 700</b> #0E1DAC<br>White text · 11.7:1</span></div></td><td><div class="cell"><span aria-hidden="true"><span class="btn primary m spec-el is-disabled">Share your story</span></span><span class="tok"><b>Neutral 100</b> #E7DCD8<br>Neutral 500 text #6D6560</span></div></td></tr><tr><th scope="row"><b>Secondary</b><span>Every other action beside it</span></th><td><div class="cell"><span aria-hidden="true"><span class="btn secondary m spec-el">Learn more</span></span><span class="tok"><b>White</b>, 1.5px Ink border<br>Ink text · 17.5:1</span></div></td><td><div class="cell"><span aria-hidden="true"><span class="btn secondary m spec-el is-hover">Learn more</span></span><span class="tok"><b>Neutral 50</b> #F1EDEA<br>Ink text · 15.0:1</span></div></td><td><div class="cell"><span aria-hidden="true"><span class="btn secondary m spec-el is-focus">Learn more</span></span><span class="tok">Default colors<br><b>3px Blue 500 ring</b>, 3px gap</span></div></td><td><div class="cell"><span aria-hidden="true"><span class="btn secondary m spec-el is-active">Learn more</span></span><span class="tok"><b>Neutral 100</b> #E7DCD8<br>Ink text · 13.0:1</span></div></td><td><div class="cell"><span aria-hidden="true"><span class="btn secondary m spec-el is-disabled">Learn more</span></span><span class="tok">White, <b>Neutral 200</b> border #CCBFB6<br>Neutral 400 text #89807A</span></div></td></tr><tr><th scope="row"><b>Link</b><span>Goes somewhere, stands alone</span></th><td><div class="cell"><span aria-hidden="true"><span class="lnk spec-el">See all programs<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></span><span class="tok"><b>Blue 500</b> text, Medium<br>Arrow, no underline · 8.3:1</span></div></td><td><div class="cell"><span aria-hidden="true"><span class="lnk spec-el is-hover">See all programs<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></span><span class="tok"><b>Blue 600</b> #1022CC<br>2px underline · 9.9:1</span></div></td><td><div class="cell"><span aria-hidden="true"><span class="lnk spec-el is-focus">See all programs<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></span><span class="tok">Default colors<br><b>3px Blue 500 ring</b>, radius 4</span></div></td><td><div class="cell"><span aria-hidden="true"><span class="lnk spec-el is-active">See all programs<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></span><span class="tok"><b>Blue 700</b> #0E1DAC<br>2px underline</span></div></td><td><div class="cell"><span aria-hidden="true"><span class="lnk spec-el is-disabled">See all programs<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></span><span class="tok"><b>Neutral 400</b> #89807A<br>No underline</span></div></td></tr><tr><th scope="row"><b>Text link</b><span>Goes somewhere, inside a sentence</span></th><td><div class="cell"><span aria-hidden="true"><span class="sent">Read <span class="tlink spec-el">Sandra’s story</span> first.</span></span><span class="tok"><b>Blue 500</b>, 1px underline<br>3px offset · 8.3:1</span></div></td><td><div class="cell"><span aria-hidden="true"><span class="sent">Read <span class="tlink spec-el is-hover">Sandra’s story</span> first.</span></span><span class="tok"><b>Blue 600</b><br>2px underline</span></div></td><td><div class="cell"><span aria-hidden="true"><span class="sent">Read <span class="tlink spec-el is-focus">Sandra’s story</span> first.</span></span><span class="tok">Default colors<br><b>3px Blue 500 ring</b>, radius 2</span></div></td><td><div class="cell"><span aria-hidden="true"><span class="sent">Read <span class="tlink spec-el is-active">Sandra’s story</span> first.</span></span><span class="tok"><b>Blue 700</b><br>2px underline</span></div></td><td><div class="cell"><span aria-hidden="true"><span class="sent">Read <span class="tlink spec-el is-disabled">Sandra’s story</span> first.</span></span><span class="tok"><b>Neutral 400</b><br>No underline, not clickable</span></div></td></tr></tbody></table></div>
+      <div class="tablebox"><table class="states"><thead><tr><th scope="col">Control</th><th scope="col">Default</th><th scope="col">Hover</th><th scope="col">Focused</th><th scope="col">Active</th><th scope="col">Disabled</th></tr></thead><tbody><tr><th scope="row"><b>Primary</b><span>The one main action in a view</span></th><td><div class="cell"><span aria-hidden="true"><span class="btn primary m spec-el">Share your story</span></span><span class="tok"><b>Blue 500</b> #1327EB<br>White text · 8.3:1</span></div></td><td><div class="cell"><span aria-hidden="true"><span class="btn primary m spec-el is-hover">Share your story</span></span><span class="tok"><b>Blue 700</b> #0E1DAC<br>White text · 11.7:1</span></div></td><td><div class="cell"><span aria-hidden="true"><span class="btn primary m spec-el is-focus">Share your story</span></span><span class="tok">Default colors<br><b>3px Blue 500 ring</b>, 3px gap</span></div></td><td><div class="cell"><span aria-hidden="true"><span class="btn primary m spec-el is-active">Share your story</span></span><span class="tok"><b>Blue 800</b> #0B178D<br>White text · 13.8:1</span></div></td><td><div class="cell"><span aria-hidden="true"><span class="btn primary m spec-el is-disabled">Share your story</span></span><span class="tok"><b>Neutral 100</b> #E7DCD8<br>Neutral 500 text #6D6560</span></div></td></tr><tr><th scope="row"><b>Secondary</b><span>Every other action beside it</span></th><td><div class="cell"><span aria-hidden="true"><span class="btn secondary m spec-el">Learn more</span></span><span class="tok">No fill, <b>1.5px Blue 500</b> border<br>Blue 500 text · 8.3:1</span></div></td><td><div class="cell"><span aria-hidden="true"><span class="btn secondary m spec-el is-hover">Learn more</span></span><span class="tok"><b>Blue 100</b> #D9DCFC<br>Blue 500 text · 6.2:1</span></div></td><td><div class="cell"><span aria-hidden="true"><span class="btn secondary m spec-el is-focus">Learn more</span></span><span class="tok">Default colors<br><b>3px Blue 500 ring</b>, 3px gap</span></div></td><td><div class="cell"><span aria-hidden="true"><span class="btn secondary m spec-el is-active">Learn more</span></span><span class="tok"><b>Blue 100</b>, Blue 700 border<br>Blue 700 text · 8.7:1</span></div></td><td><div class="cell"><span aria-hidden="true"><span class="btn secondary m spec-el is-disabled">Learn more</span></span><span class="tok">White, <b>Neutral 200</b> border #CCBFB6<br>Neutral 400 text #89807A</span></div></td></tr><tr><th scope="row"><b>Secondary on dark</b><span>On photos and Ink</span></th><td class="dk"><div class="cell"><span aria-hidden="true"><span class="btn secondary inv m spec-el ">Give Today</span></span><span class="tok">No fill, <b>1.5px White</b> border</span></div></td><td class="dk"><div class="cell"><span aria-hidden="true"><span class="btn secondary inv m spec-el is-hover">Give Today</span></span><span class="tok"><b>White</b>, Ink text · 17.5:1</span></div></td><td class="dk"><div class="cell"><span aria-hidden="true"><span class="btn secondary inv m spec-el is-focus">Give Today</span></span><span class="tok"><b>3px White ring</b>, 3px gap</span></div></td><td class="dk"><div class="cell"><span aria-hidden="true"><span class="btn secondary inv m spec-el is-active">Give Today</span></span><span class="tok"><b>Neutral 100</b>, Ink text</span></div></td><td class="dk"><div class="cell"><span aria-hidden="true"><span class="btn secondary inv m spec-el is-disabled">Give Today</span></span><span class="tok">Border and text <b>Neutral 400</b></span></div></td></tr><tr><th scope="row"><b>Neutral</b><span>Tool bars, downloads, copy buttons</span></th><td><div class="cell"><span aria-hidden="true"><span class="btn neutral m spec-el">Learn more</span></span><span class="tok"><b>White</b>, 1.5px Ink border<br>Ink text · 17.5:1</span></div></td><td><div class="cell"><span aria-hidden="true"><span class="btn neutral m spec-el is-hover">Learn more</span></span><span class="tok"><b>Neutral 50</b> #F1EDEA<br>Ink text · 15.0:1</span></div></td><td><div class="cell"><span aria-hidden="true"><span class="btn neutral m spec-el is-focus">Learn more</span></span><span class="tok">Default colors<br><b>3px Blue 500 ring</b>, 3px gap</span></div></td><td><div class="cell"><span aria-hidden="true"><span class="btn neutral m spec-el is-active">Learn more</span></span><span class="tok"><b>Neutral 100</b> #E7DCD8<br>Ink text · 13.0:1</span></div></td><td><div class="cell"><span aria-hidden="true"><span class="btn neutral m spec-el is-disabled">Learn more</span></span><span class="tok">White, <b>Neutral 200</b> border #CCBFB6<br>Neutral 400 text #89807A</span></div></td></tr><tr><th scope="row"><b>Link</b><span>Goes somewhere, stands alone</span></th><td><div class="cell"><span aria-hidden="true"><span class="lnk spec-el">See all programs<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></span><span class="tok"><b>Blue 500</b> text, Medium<br>Arrow, no underline · 8.3:1</span></div></td><td><div class="cell"><span aria-hidden="true"><span class="lnk spec-el is-hover">See all programs<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></span><span class="tok"><b>Blue 700</b> #0E1DAC<br>2px underline · 11.7:1</span></div></td><td><div class="cell"><span aria-hidden="true"><span class="lnk spec-el is-focus">See all programs<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></span><span class="tok">Default colors<br><b>3px Blue 500 ring</b>, radius 4</span></div></td><td><div class="cell"><span aria-hidden="true"><span class="lnk spec-el is-active">See all programs<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></span><span class="tok"><b>Blue 800</b> #0B178D<br>2px underline</span></div></td><td><div class="cell"><span aria-hidden="true"><span class="lnk spec-el is-disabled">See all programs<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></span><span class="tok"><b>Neutral 400</b> #89807A<br>No underline</span></div></td></tr><tr><th scope="row"><b>Leaf link</b><span>The website’s stand-alone link</span></th><td><div class="cell"><span aria-hidden="true"><span class="lnk leaf spec-el">See all programs<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></i></span></span><span class="tok"><b>Blue 500</b> text, Medium<br>White arrow in a Blue leaf</span></div></td><td><div class="cell"><span aria-hidden="true"><span class="lnk leaf spec-el is-hover">See all programs<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></i></span></span><span class="tok"><b>Blue 700</b> #0E1DAC<br>2px underline, leaf too · 11.7:1</span></div></td><td><div class="cell"><span aria-hidden="true"><span class="lnk leaf spec-el is-focus">See all programs<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></i></span></span><span class="tok">Default colors<br><b>3px Blue 500 ring</b>, radius 4</span></div></td><td><div class="cell"><span aria-hidden="true"><span class="lnk leaf spec-el is-active">See all programs<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></i></span></span><span class="tok"><b>Blue 800</b> #0B178D<br>2px underline, leaf too</span></div></td><td><div class="cell"><span aria-hidden="true"><span class="lnk leaf spec-el is-disabled">See all programs<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></i></span></span><span class="tok"><b>Neutral 400</b> #89807A<br>No underline</span></div></td></tr><tr><th scope="row"><b>Text link</b><span>Goes somewhere, inside a sentence</span></th><td><div class="cell"><span aria-hidden="true"><span class="sent">Read <span class="tlink spec-el">Sandra’s story</span> first.</span></span><span class="tok"><b>Blue 500</b>, 1px underline<br>3px offset · 8.3:1</span></div></td><td><div class="cell"><span aria-hidden="true"><span class="sent">Read <span class="tlink spec-el is-hover">Sandra’s story</span> first.</span></span><span class="tok"><b>Blue 700</b><br>2px underline</span></div></td><td><div class="cell"><span aria-hidden="true"><span class="sent">Read <span class="tlink spec-el is-focus">Sandra’s story</span> first.</span></span><span class="tok">Default colors<br><b>3px Blue 500 ring</b>, radius 2</span></div></td><td><div class="cell"><span aria-hidden="true"><span class="sent">Read <span class="tlink spec-el is-active">Sandra’s story</span> first.</span></span><span class="tok"><b>Blue 800</b><br>2px underline</span></div></td><td><div class="cell"><span aria-hidden="true"><span class="sent">Read <span class="tlink spec-el is-disabled">Sandra’s story</span> first.</span></span><span class="tok"><b>Neutral 400</b><br>No underline, not clickable</span></div></td></tr></tbody></table></div>
     </div>
 
     <div class="block">
@@ -931,7 +964,9 @@ footer .bottom{margin-top:64px;padding-top:24px;border-top:1px solid var(--n200)
       <div class="try">
         <button class="btn primary m" type="button">Share your story</button>
         <button class="btn secondary m" type="button">Learn more</button>
+        <button class="btn neutral m" type="button">Download</button>
         <a class="lnk" href="#buttons">See all programs<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+        <a class="lnk leaf" href="#buttons">See our work<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></i></a>
         <button class="btn primary m" type="button" disabled>Share your story</button>
         <button class="btn secondary m" type="button" disabled>Learn more</button>
         <p>Inside a sentence, a link looks like this: read <a href="#buttons">Sandra’s story</a> before you join a circle.</p>
@@ -941,7 +976,7 @@ footer .bottom{margin-top:64px;padding-top:24px;border-top:1px solid var(--n200)
     <div class="block">
       <h3>Specs</h3>
       <div class="grid g2">
-        <div class="panel"><b>Primary and Secondary buttons</b>
+        <div class="panel"><b>Primary, Secondary and Neutral buttons</b>
           <div class="spec-list">
             <span>IBM Plex Sans Medium 16 / 20, sentence case, no full stop.</span>
             <span><span class="mono">L</span> 52px high, 32px side padding: page and hero actions.</span>
@@ -950,10 +985,12 @@ footer .bottom{margin-top:64px;padding-top:24px;border-top:1px solid var(--n200)
             <span><span class="mono">Compact</span> 32px high, 12px text: dense grids only, such as icon tiles.</span>
             <span>Pill radius (radius/full). Icon 20px, 8px from the label.</span>
             <span>One Primary per view. Put Secondary to its right, or below on mobile.</span>
+            <span>Neutral is for tools, not for invitations: file downloads, copy buttons, tool bars.</span>
           </div></div>
         <div class="panel"><b>Link and Text link</b>
           <div class="spec-list">
             <span><b>Link</b> stands alone, in IBM Plex Sans Medium 16 / 24 with an arrow. It is 44px tall to be easy to tap.</span>
+            <span><b>Leaf link</b> is the same link with its arrow in a 46 × 32 leaf, 12px from the words. Use it on the website, and the line arrow in documents and tools.</span>
             <span><b>Text link</b> takes the size of the sentence around it and is always underlined, because Blue on Ink text is only 2.1:1 and color alone is not enough.</span>
             <span>Write what the link opens: “See all programs”, never “Click here”.</span>
             <span>A link that opens a new tab or a file says so: “Annual report (PDF)”.</span>
@@ -968,15 +1005,97 @@ footer .bottom{margin-top:64px;padding-top:24px;border-top:1px solid var(--n200)
         <div class="panel flat"><b>Disabled</b><p style="color:var(--sub);margin-top:8px">Use the disabled attribute on buttons, and aria-disabled with no link on links. Disabled controls don’t change on hover or press. Say nearby why something is unavailable, and prefer hiding an action that never applies.</p></div>
         <div class="panel flat"><b>Size and touch</b><p style="color:var(--sub);margin-top:8px">Make actions 44px tall where you can. Nothing goes below 24px (WCAG 2.2 target size), and controls keep at least 8px between them.</p></div>
         <div class="panel flat"><b>Buttons or links</b><p style="color:var(--sub);margin-top:8px">If it sends, saves, plays or downloads, it is a button. If it opens another page or a part of this page, it is a link, even when it looks like a button.</p></div>
-        <div class="panel flat"><b>Toggles</b><p style="color:var(--sub);margin-top:8px">Segmented controls and the section nav reuse these states: unselected items behave like Secondary, and the selected item uses Primary colors. They mark the selection with aria-pressed or aria-current, not with color alone.</p></div>
-        <div class="panel flat"><b>Motion</b><p style="color:var(--sub);margin-top:8px">State changes fade in 120ms. Nothing moves or grows. When someone turns on reduced motion, changes are instant.</p></div>
+        <div class="panel flat"><b>Toggles</b><p style="color:var(--sub);margin-top:8px">Segmented controls and the section nav reuse these states: unselected items behave like Neutral, and the selected item uses Primary colors. The one exception is the giving switch, where the selected half is Ink, so it never competes with the blue Give button. They mark the selection with aria-pressed or aria-current, not with color alone.</p></div>
+        <div class="panel flat"><b>Motion</b><p style="color:var(--sub);margin-top:8px">State changes fade in 120ms, and only the color changes. Nothing moves, grows or changes shape. When someone turns on reduced motion, changes are instant.</p></div>
       </div>
     </div>
 
     <div class="block">
       <h3>On this page</h3>
       <p class="sub">Every control in these guidelines, and the rule it follows.</p>
-      <div class="tablebox"><table class="token-table map"><thead><tr><th>Control</th><th>Type</th><th>Where</th></tr></thead><tbody><tr><td>Download all … (ZIP)</td><td><b>Primary · M</b></td><td>Turns Disabled when the chosen mode has no files</td></tr><tr><td>Share your story (Fraunces pairing)</td><td><b>Primary · L</b></td><td>Example call to action</td></tr><tr><td>Replay, Sound on / off</td><td><b>Secondary · M</b></td><td>Logo motion</td></tr><tr><td>SVG, PNG, EPS, JPG</td><td><b>Secondary · S, Compact in icon tiles</b></td><td>Logo files, UI icons, pictograms</td></tr><tr><td>Color hex chips</td><td><b>Secondary · Compact</b></td><td>Copies the hex value</td></tr><tr><td>Screen / Print, sizes, icon color</td><td><b>Toggle</b></td><td>Unselected follows Secondary, selected follows Primary</td></tr><tr><td>Section nav</td><td><b>Toggle</b></td><td>The current section follows Primary</td></tr><tr><td>Scroll to explore</td><td><b>Link</b></td><td>Logo motion</td></tr><tr><td>Links inside body text</td><td><b>Text link</b></td><td>Always underlined</td></tr></tbody></table></div>
+      <div class="tablebox"><table class="token-table map"><thead><tr><th>Control</th><th>Type</th><th>Where</th></tr></thead><tbody><tr><td>Download all … (ZIP)</td><td><b>Primary · M</b></td><td>Turns Disabled when the chosen mode has no files</td></tr><tr><td>Share your story (Fraunces pairing)</td><td><b>Primary · L</b></td><td>Example call to action</td></tr><tr><td>Replay, Sound on / off</td><td><b>Secondary · M</b></td><td>Logo motion</td></tr><tr><td>SVG, PNG, EPS, JPG</td><td><b>Neutral · S, Compact in icon tiles</b></td><td>Logo files, UI icons, pictograms</td></tr><tr><td>Color hex chips</td><td><b>Neutral · Compact</b></td><td>Copies the hex value</td></tr><tr><td>Screen / Print, sizes, icon color</td><td><b>Toggle</b></td><td>Unselected follows Neutral, selected follows Primary</td></tr><tr><td>Section nav</td><td><b>Toggle</b></td><td>The current section follows Primary</td></tr><tr><td>Scroll to explore</td><td><b>Link</b></td><td>Logo motion</td></tr><tr><td>Links inside body text</td><td><b>Text link</b></td><td>Always underlined</td></tr></tbody></table></div>
+    </div>
+  </div>
+</section>
+
+<!-- 08 WEBSITE -->
+<section class="chapter stone" id="website" aria-labelledby="w-title">
+  <div class="wrap">
+    <div class="chead"><div><div class="num">08</div><h2 id="w-title">Website</h2></div>
+      <p class="lead">How the parts of this guide come together on commonsycamore.org. The page stays serious and quiet: people first, one idea per section, and very little decoration.<span class="badge new">New in 1.3</span></p></div>
+
+    <div class="block" style="margin-top:0">
+      <h3>Color jobs</h3>
+      <p class="sub">On the website, blue means one thing: you can click it. Every other color has a job too.</p>
+      <div class="tablebox"><table class="token-table web"><thead><tr><th>Color</th><th>Value</th><th>Use it for</th><th>Keep it away from</th></tr></thead><tbody><tr><td>Sycamore Blue</td><td><span class="tok"><i style="background:#1327EB"></i>#1327EB</span></td><td>Buttons, links, arrows and the focus ring</td><td>Eyebrows, titles and backgrounds. The logo and pictograms keep their own colors</td></tr><tr><td>Sunlight</td><td><span class="tok"><i style="background:#F5D100"></i>#F5D100</span></td><td>The announcement bar, and one leaf on the giving photo</td><td>Section backgrounds, buttons and text</td></tr><tr><td>Bloom</td><td><span class="tok"><i style="background:#FD9EFF"></i>#FD9EFF</span></td><td>The logo</td><td>Backgrounds, buttons and text</td></tr><tr><td>Ink</td><td><span class="tok"><i style="background:#1C1917"></i>#1C1917</span></td><td>Text, thin rules, the header menu, the giving switch and the footer</td><td>Links in the page</td></tr><tr><td>Blue 50</td><td><span class="tok"><i style="background:#ECEEFD"></i>#ECEEFD</span></td><td>One section background, for a list of ideas</td><td>Buttons and text</td></tr><tr><td>Pink 100</td><td><span class="tok"><i style="background:#FFEFFF"></i>#FFEFFF</span></td><td>The giving section background</td><td>Any other section</td></tr><tr><td>Neutral 50</td><td><span class="tok"><i style="background:#F1EDEA"></i>#F1EDEA</span></td><td>Quiet section backgrounds: vision, team, contact</td><td>Two sections in a row</td></tr></tbody></table></div>
+      <p class="sub" style="margin-top:20px">Two sections in a row may both be White, but never share a tint. Header menu links are Ink and turn blue with an underline on hover. On photos and Ink, links are White.</p>
+    </div>
+
+    <div class="block">
+      <h3>Type</h3>
+      <p class="sub">Titles are Fraunces Regular, everything else is Plex Sans. Use only these sizes. They scale smoothly between a 390px and a 1440px screen.</p>
+      <div class="webrow"><div><b>Display</b><span class="mono">Fraunces 88 / 92 · −2%</span><span class="mono">Mobile 44 / 46</span></div><div><div style="font-family:var(--serif);font-weight:400;font-size:clamp(44px,27.7px + 4.19vw,88px);line-height:1.05;letter-spacing:-.02em">Claim your story.</div><span style="display:block;color:var(--muted);font-size:14px;margin-top:8px">Hero and giving title only</span></div></div><div class="webrow"><div><b>Section title</b><span class="mono">Fraunces 56 / 64 · −1.5%</span><span class="mono">Mobile 36 / 41</span></div><div><div style="font-family:var(--serif);font-weight:400;font-size:clamp(36px,28.6px + 1.9vw,56px);line-height:1.15;letter-spacing:-.015em">How we do our work</div><span style="display:block;color:var(--muted);font-size:14px;margin-top:8px">Every section title, and the pull quote</span></div></div><div class="webrow"><div><b>Item title</b><span class="mono">Fraunces 44 / 52 · −1%</span><span class="mono">Mobile 32 / 38</span></div><div><div style="font-family:var(--serif);font-weight:400;font-size:clamp(32px,27.5px + 1.14vw,44px);line-height:1.18;letter-spacing:-.01em">Breast Cancer Community</div><span style="display:block;color:var(--muted);font-size:14px;margin-top:8px">Programs, and the contact address, which shrinks to stay on one line on mobile</span></div></div><div class="webrow"><div><b>List</b><span class="mono">Fraunces 36 / 44 · −0.5%</span><span class="mono">Mobile 24 / 29</span></div><div><div style="font-family:var(--serif);font-weight:400;font-size:clamp(24px,19.5px + 1.14vw,36px);line-height:1.22;letter-spacing:-.005em">Community building</div><span style="display:block;color:var(--muted);font-size:14px;margin-top:8px">A list that stands in for a picture</span></div></div><div class="webrow"><div><b>Name</b><span class="mono">Fraunces 24 / 32</span><span class="mono">Mobile 20 / 27</span></div><div><div style="font-family:var(--serif);font-weight:400;font-size:clamp(20px,18.5px + .38vw,24px);line-height:1.33">Grace Lim</div><span style="display:block;color:var(--muted);font-size:14px;margin-top:8px">People under their portraits</span></div></div><div class="webrow"><div><b>Eyebrow</b><span class="mono">Plex SemiBold 11 / 16 · +10%</span><span class="mono">Same on mobile</span></div><div><div style="font-weight:600;font-size:11px;line-height:16px;letter-spacing:.1em;text-transform:uppercase;color:var(--sub)">Our approach</div><span style="display:block;color:var(--muted);font-size:14px;margin-top:8px">Caps, Neutral 700, White on photos. Not blue, because it is not clickable</span></div></div><div class="webrow"><div><b>Lead</b><span class="mono">Plex 24 / 36</span><span class="mono">Mobile 20 / 30</span></div><div><div style="font-size:clamp(20px,18.5px + .38vw,24px);line-height:1.5">Every tree starts with its roots.</div><span style="display:block;color:var(--muted);font-size:14px;margin-top:8px">One opening paragraph beside or under a title</span></div></div><div class="webrow"><div><b>Body Large</b><span class="mono">Plex 20 / 32</span><span class="mono">Mobile 18 / 28</span></div><div><div style="font-size:clamp(18px,17.2px + .19vw,20px);line-height:1.6">We welcome conversations with individuals and communities.</div><span style="display:block;color:var(--muted);font-size:14px;margin-top:8px">Section text</span></div></div><div class="webrow"><div><b>Body, Small, Caption</b><span class="mono">Plex 18 / 28 · 16 / 24 · 14 / 20</span><span class="mono">Mobile 16 / 25 · 16 / 24 · 14 / 20</span></div><div><div style="font-size:16px;line-height:24px">Executive Director</div><span style="display:block;color:var(--muted);font-size:14px;margin-top:8px">Supporting text, job titles and footer, then labels and legal lines</span></div></div>
+    </div>
+
+    <div class="block">
+      <h3>Spacing jobs</h3>
+      <p class="sub">Six distances from the spacing scale, each with one job.</p>
+      <div class="tablebox"><table class="token-table web"><thead><tr><th></th><th>Desktop</th><th>Mobile</th><th>Use</th></tr></thead><tbody><tr><td><span class="bar" style="width:96px"></span></td><td>96</td><td>64</td><td>Above and below every section. Neighbors on the same background share one</td></tr><tr><td><span class="bar" style="width:80px"></span></td><td>80</td><td>20</td><td>Left and right page margin, 40 on tablet. Content stops at 1280</td></tr><tr><td><span class="bar" style="width:64px"></span></td><td>64</td><td>40</td><td>Between columns, and from a title to the photos below it. Two programs keep 64 when they stack</td></tr><tr><td><span class="bar" style="width:32px"></span></td><td>32</td><td>32</td><td>Between groups: text, buttons, fields, cards</td></tr><tr><td><span class="bar" style="width:24px"></span></td><td>24</td><td>24</td><td>Title to text, and text to link. Also the grid gutter, 16 on mobile</td></tr><tr><td><span class="bar" style="width:16px"></span></td><td>16</td><td>16</td><td>Eyebrow to title, and between paragraphs</td></tr></tbody></table></div>
+      <p class="sub" style="margin-top:20px">Inside a component, use 4, 8 and 12.</p>
+    </div>
+
+    <div class="block">
+      <h3>Photos and shapes</h3>
+      <p class="sub">Photos show real warmth between people: faces close, eyes on each other, natural light. All the ratios in <a href="#layout">Layout</a> are available. On one page:</p>
+      <div class="grid g2">
+        <div class="panel"><b>One shape, one section</b><p style="color:var(--sub);margin-top:8px">A mask shape appears in one section and is not repeated. The homepage uses the leaf for the mission, arches for the team and the pill for giving.</p></div>
+        <div class="panel"><b>One overlap per page</b><p style="color:var(--sub);margin-top:8px">A flat leaf may sit over a photo once, on the giving photo. Never cover a face.</p></div>
+        <div class="panel"><b>Rectangles for the rest</b><p style="color:var(--sub);margin-top:8px">Edge-to-edge photos have square corners. Photos inside the margins have 24px corners.</p></div>
+        <div class="panel"><b>Text on photos</b><p style="color:var(--sub);margin-top:8px">Fade the photo to Ink behind the words until White text reaches 4.5:1. Never put text over a face.</p></div>
+        <div class="panel"><b>Team portraits</b><p style="color:var(--sub);margin-top:8px">4:5 arches, four in a row and two on mobile. Every second portrait drops by 64, or 32 on mobile.</p></div>
+        <div class="panel"><b>No logo collage</b><p style="color:var(--sub);margin-top:8px">Don’t cut photos into the arrangement of the logo. The logo stays a logo.</p></div>
+      </div>
+    </div>
+
+    <div class="block">
+      <h3>Header</h3>
+      <p class="sub">68px high, with the logo at 38px. At the top of the page only the logo and Give Today sit on the photo. Past the hero, the menu bar slides in: White at 76% with a 24px blur, no line below it. Under 1080px the menu folds into one button.</p>
+      <div class="hdemo"><div style="background:var(--ink)"><svg viewBox="0 0 875 203" style="--cw:#FFFFFF" role="img" aria-label="Common Sycamore"><use href="#cs-mark"/><use href="#cs-word1"/><use href="#cs-word2"/></svg><span class="btn secondary inv m spec-el" aria-hidden="true">Give Today</span></div><div style="background:var(--white)"><svg viewBox="0 0 875 203" style="" role="img" aria-label="Common Sycamore"><use href="#cs-mark"/><use href="#cs-word1"/><use href="#cs-word2"/></svg><span class="mn" aria-hidden="true"><span>Vision</span><span>Mission</span><span>Our Story</span><span>Team</span><span>Our Work</span><span>Connect</span></span><span class="btn primary m spec-el" aria-hidden="true">Give Today</span></div></div>
+    </div>
+
+    <div class="block">
+      <h3>Giving card</h3>
+      <p class="sub">Three levels that look different because they do different things. Amounts here are examples.</p>
+      <div class="grid g2">
+        <div class="gpad" style="background:var(--pink-100);border-radius:var(--r-lg);padding:32px;display:grid;place-items:center"><div class="gcard" aria-hidden="true"><div class="gsw"><span class="on">One-time</span><span>Monthly</span></div><div style="display:grid;gap:16px"><b style="font-weight:500">Choose a one-time gift</b><div class="gam"><span class="btn secondary m">$50</span><span class="btn secondary m sel">$100</span><span class="btn secondary m">$250</span><span class="btn secondary m">Other</span></div></div><div style="display:grid;gap:16px;text-align:center"><span class="btn primary" style="justify-content:center">Give $100 once</span><span style="font-size:14px;line-height:20px;color:var(--sub)">You’ll finish on Stripe’s secure page.</span></div></div></div>
+        <div class="panel"><div class="spec-list" style="margin-top:0;gap:16px">
+          <span><b>1. Switch.</b> One-time or Monthly. One bar in two halves, one always on, selected half in Ink. It changes every amount below.</span>
+          <span><b>2. Choice.</b> Separate Secondary pills, 44px high. The selected one has a Blue 100 fill and a 2px border. The label repeats the switch: “Choose a monthly gift”, “$25 / mo”.</span>
+          <span><b>3. Action.</b> One full-width Primary button. Its words repeat both choices: “Give $25 every month”.</span>
+          <span><b>Card.</b> White, 24px corners, 32px padding, 20px on mobile, 32px between levels.</span>
+          <span><b>Say where it goes.</b> Tell people that payment finishes on Stripe before they press.</span>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="block">
+      <h3>Forms and contact</h3>
+      <p class="sub">On the website, fields are a single line, so a short form feels light. The pill input in <a href="#layout">Corner radius</a> stays for tools and longer forms.</p>
+      <div class="grid g2">
+        <div class="panel"><div class="grid g2"><div class="ufield">First name<span class="in"></span></div><div class="ufield">Last name<span class="in"></span></div></div><div class="ufield" style="margin-top:24px">Email<span class="in"></span></div></div>
+        <div class="panel"><div class="spec-list" style="margin-top:0">
+          <span>Label in Plex Medium 14 / 20, always visible, 8px above the field.</span>
+          <span>Field 44px high, text 20 / 28, 1px Ink line below. 24px between fields.</span>
+          <span>Focus uses the 3px blue ring. An error turns the line red, 2px, and says in words what to fix.</span>
+          <span>One form per page. Ask only for what you need. General contact is one large email address, not a second form.</span>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="block">
+      <h3>Pull quote</h3>
+      <p class="sub">One per page, centered, between two busier sections. Quote pictogram 80px wide, quote at the section title size, then the name in Plex SemiBold 16 / 24 and the role below it. 32px between each. No quotation marks and no portrait.</p>
+      <div class="panel" style="text-align:center;padding:clamp(32px,6vw,80px)"><svg viewBox="0 0 86 54" style="width:80px;margin:0 auto;display:block" aria-hidden="true"><use href="#cs-quote"/></svg><div style="font-family:var(--serif);font-weight:400;font-size:clamp(36px,28.6px + 1.9vw,56px);line-height:1.15;letter-spacing:-.015em;margin:32px auto;max-width:18em;text-wrap:balance">I did not know how much I had to say until someone asked.</div><b style="font-weight:600;display:block;font-size:16px;line-height:24px">Name</b><span style="font-size:16px;line-height:24px;color:var(--sub)">Role</span></div>
     </div>
   </div>
 </section>
@@ -1016,16 +1135,22 @@ footer .bottom{margin-top:64px;padding-top:24px;border-top:1px solid var(--n200)
     ['surface/subtle','#F1EDEA','Neutral 50','Section and card backgrounds'],
     ['surface/brand','#1327EB','Blue 500','Brand panels, CTA banners'],
     ['action/primary','#1327EB','Blue 500','Primary buttons'],
-    ['action/primary-hover','#1022CC','Blue 600','Hover state'],
+    ['action/primary-hover','#0E1DAC','Blue 700','Hover state'],
+    ['action/primary-active','#0B178D','Blue 800','Pressed state'],
+    ['action/selected','#D9DCFC','Blue 100','Hover on Secondary, and the selected amount'],
+    ['surface/tint-blue','#ECEEFD','Blue 50','Website section background'],
+    ['surface/tint-pink','#FFEFFF','Pink 100','Website section background, giving'],
     ['action/accent','#F5D100','Yellow 500','Highlight buttons on blue'],
     ['border/default','#CCBFB6','Neutral 200','Dividers, card outlines'],
     ['border/focus','#1327EB','Blue 500','Focus rings, active inputs'],
   ];
   const TYPE = [
     ['Eyebrow','14 / 20 · +8% · caps','14 / 20','SemiBold 600','.875rem',600,'Our mission','eyebrow'],
+    ['Eyebrow · Website','11 / 16 · +10% · caps · Neutral 700','11 / 16','SemiBold 600','11px',600,'Our mission','eyebrow web'],
     ['Hero · Campaign','176 / 168 · −3%','72 / 72','Fraunces Regular 400','var(--hero-campaign)',400,'Claim your story.','serifrow',-0.03,0.95],
     ['Hero · Homepage','144 / 144 · −2%','64 / 68','Fraunces Regular 400','var(--hero-home)',400,'Claim your story.','serifrow',-0.02,1],
     ['Hero · Landing page','112 / 116 · −2%','56 / 60','Fraunces Regular 400','var(--hero-landing)',400,'Claim your story.','serifrow',-0.02,1.04],
+    ['Hero · Website','88 / 92 · −2%','44 / 46','Fraunces Regular 400','var(--hero-website)',400,'Claim your story.','serifrow',-0.02,1.05],
     ['H1','72 / 80 · −2%','48 / 56','Medium 500','var(--h1)',500,'Claim your story. Shape your path.',null,-0.02,1.1],
     ['H2','56 / 64 · −1.5%','40 / 48','Medium 500','var(--h2)',500,'Claim your story. Shape your path.',null,-0.015,1.14],
     ['H3','44 / 52 · −1%','32 / 40','Medium 500','var(--h3)',500,'Claim your story. Shape your path.',null,-0.01,1.18],
@@ -1130,7 +1255,7 @@ footer .bottom{margin-top:64px;padding-top:24px;border-top:1px solid var(--n200)
   $('#ct-bg').addEventListener('change',test); $('#ct-fg').addEventListener('change',test); test();
 
   // type
-  $('#agchart').innerHTML = [['Body','var(--body)',400],['H6','var(--h6)',600],['H5','var(--h5)',600],['H4','var(--h4)',600],['H3','var(--h3)',500],['H2','var(--h2)',500],['H1','var(--h1)',500],['Hero L','var(--hero-landing)',400],['Hero H','var(--hero-home)',400],['Hero C','var(--hero-campaign)',400]].map(([n,s,w])=>`<div><span style="font-size:${s};font-weight:${w}${n.startsWith('Hero')?';font-family:var(--serif)':''}">Ag</span><span class="mono">${n}</span></div>`).join('');
+  $('#agchart').innerHTML = [['Body','var(--body)',400],['H6','var(--h6)',600],['H5','var(--h5)',600],['H4','var(--h4)',600],['H3','var(--h3)',500],['H2','var(--h2)',500],['H1','var(--h1)',500],['Hero W','var(--hero-website)',400],['Hero L','var(--hero-landing)',400],['Hero H','var(--hero-home)',400],['Hero C','var(--hero-campaign)',400]].map(([n,s,w])=>`<div><span style="font-size:${s};font-weight:${w}${n.startsWith('Hero')?';font-family:var(--serif)':''}">Ag</span><span class="mono">${n}</span></div>`).join('');
   $('#scale').innerHTML = TYPE.map(([n,d,m,w,size,wt,sample,cls,ls,lh]) => `<div class="typerow"><div class="spec"><b>${n}</b><span class="mono">${w}</span><span class="mono">Desktop ${d}</span><span class="mono">Mobile ${m}</span></div><div class="sample ${cls||''}" style="${cls&&cls!=='serifrow'?'':`font-size:${size};font-weight:${wt};letter-spacing:${ls}em;line-height:${lh}`}${cls==='serifrow'?';font-family:var(--serif)':''}">${sample}</div></div>`).join('');
 
   // icons
@@ -1654,8 +1779,9 @@ footer .bottom{margin-top:64px;padding-top:24px;border-top:1px solid var(--n200)
 
     const COLORS = [
       { k: 'full-color', n: 'Full color', v: { cb: '#1327EB', cy: '#F5D100', cp: '#FD9EFF', cw: '#1C1917' }, tag: '#1C1917' },
+      { k: 'full-color-on-dark', n: 'Full color on dark', dark: true, v: { cb: '#1327EB', cy: '#F5D100', cp: '#FD9EFF', cw: '#FFFFFF' }, tag: '#FFFFFF' },
       { k: 'grayscale', n: 'Grayscale', gray: true, v: { cb: '#3D3D3D', cy: '#C9C9C9', cp: '#999999', cw: '#1C1917' }, tag: '#1C1917' },
-      { k: 'on-dark', n: 'On dark', gray: true, dark: true, v: { cb: '#FFFFFF', cy: '#CFCFCF', cp: '#9E9E9E', cw: '#FFFFFF' }, tag: '#FFFFFF' },
+      { k: 'on-dark', n: 'Grayscale on dark', gray: true, dark: true, v: { cb: '#FFFFFF', cy: '#CFCFCF', cp: '#9E9E9E', cw: '#FFFFFF' }, tag: '#FFFFFF' },
     ];
     const words = c => part('cs-word1', c.v) + part('cs-word2', c.v);
     const LOCKUPS = [
